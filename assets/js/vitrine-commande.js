@@ -59,7 +59,7 @@ export function creerBoites(parId) {
   function atterrir(im, vite) {
     im.animate([{ transform: 'translate(-50%,-50%) scale(1.16,.84)' }, { transform: 'translate(-50%,-50%) scale(.94,1.08)' }, { transform: 'translate(-50%,-50%)' }], { duration: vite ? 180 : 320, easing: 'ease-out' });
     grande.hote.animate([{ transform: 'none' }, { transform: 'translateY(5px) scale(1.012,.985)' }, { transform: 'none' }], { duration: 240, easing: 'ease-out' });
-    try { navigator.vibrate?.(8); } catch { /* sans importance */ }
+    try { if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(8); } catch { /* sans importance */ }
   }
   async function porter({ id, place, depuis }, vite) {
     const carte = $(`.produit-carte[data-id="${id}"]`), source = $('.produit-carte__img', carte || document), cible = grande.pieces[place % PAR_BOITE];
