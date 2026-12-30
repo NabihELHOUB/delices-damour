@@ -1,0 +1,104 @@
+/* Commander à l’étal (30/12/2026). Le décor est construit pour ce qu’il porte : un meuble aux planches vides pour les cagettes,
+   un comptoir dont le milieu est libre pour la boîte. Rien ne passe derrière la boîte ni derrière les pièces. Photos : assets/img/etal et monde. */
+html:has(.page-commander) { overflow-x: clip; }
+.page-commander { --creux: 0px; background: #EFE0C4; }
+.page-commander .nav-app { display: none; } /* téléphone : un seul geste à faire ici, remplir la boîte */
+.page-commander .page { position: relative; max-width: none; padding: 0; }
+.page-commander .entete-app { position: relative; z-index: 6; background: transparent; box-shadow: none; }
+.page-commander .entete-app__retour, .page-commander .entete-app__panier, .page-commander .psst__btn { background: rgb(255 250 240 / .94); }
+.monde { position: fixed; inset: 0; z-index: -1; background: #EFE0C4 url(../img/monde/verger-m.webp) 50% 0 / cover; }
+
+/* ---------- L’étal ---------- */
+.etal { position: relative; }
+.catalogue-section { container-type: inline-size; position: relative; }
+.catalogue-grille {
+  --rang: 39cqw; --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--rang); gap: 0; margin: 0; padding: 0 7.5cqw 18px;
+  background: url(../img/etal/rang-m.webp) 0 0 / 100% calc(var(--rang) * 3) repeat-y;
+}
+.produit-carte, .produit-carte:hover { position: relative; display: block; min-width: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.produit-carte.is-hidden { display: none; }
+.produit-carte__media { position: absolute; inset: 0 2% 22%; width: auto; height: auto; min-height: 0; aspect-ratio: auto; padding: 0; background: none; overflow: visible; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.produit-carte__media:focus-visible { outline: 3px solid var(--marque-brun); outline-offset: -2px; border-radius: 14px; }
+.produit-carte__cagette { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; filter: drop-shadow(0 5px 4px rgb(70 34 8 / .35)); pointer-events: none; } .produit-carte__cagette--avant { filter: none; }
+.produit-carte__img { position: absolute; inset: auto; left: 50%; bottom: 17%; width: 82%; height: auto; aspect-ratio: 1; margin-left: -41%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 4px 4px rgb(70 34 8 / .35)); transform-origin: 50% 90%; transition: none; }
+.produit-carte__media:active .produit-carte__img { scale: .94; }
+.produit-carte__plus { position: absolute; right: -1%; bottom: 3%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--action-gourmand); color: #fff; box-shadow: 0 3px 6px rgb(60 20 0 / .4); }
+.produit-carte__qte { top: auto; right: auto; left: 0; bottom: 5%; min-width: 30px; height: 30px; padding: 0 7px; font-size: .92rem; }
+.produit-carte__contenu { position: absolute; left: 1%; right: 1%; top: 80%; display: block; min-height: 0; padding: 4px 3px 5px; border-radius: 5px; background: #FFFAEF; box-shadow: 0 3px 6px -1px rgb(60 20 0 / .45), inset 0 0 0 1px rgb(160 110 50 / .25); text-align: center; pointer-events: none; }
+.produit-carte__nom { font-size: clamp(.86rem, 3.9cqw, 1.05rem); line-height: 1; white-space: nowrap; }
+.produit-carte__prix { display: block; margin-top: 2px; font: 900 .92rem/1 var(--font-texte); color: var(--titre-rouge); } .produit-carte__prix--message { font-size: .74rem; line-height: 1.25; color: var(--texte-doux); }
+.produit-carte__neuf { position: absolute; left: 50%; bottom: calc(100% - 3px); translate: -50% 0; rotate: -3deg; padding: 2px 8px 3px; border-radius: 99px; background: var(--marque-vert); color: var(--marque-brun); font: 900 .72rem/1.1 var(--font-texte); white-space: nowrap; }
+.produit-carte__info { position: absolute; z-index: 2; right: -4%; top: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--marque-brun); }
+.produit-carte__info .ico { width: 26px; height: 26px; padding: 3px; border-radius: 50%; background: rgb(255 250 240 / .92); }
+
+.store { position: relative; z-index: 3; margin: calc(var(--h-entete, 66px) * -1 - 2px) -2% 0; pointer-events: none; }
+.store__toile { display: block; width: 104%; max-width: none; margin-left: -2%; height: auto; filter: drop-shadow(0 10px 10px rgb(60 25 5 / .35)); }
+.commander-intro { position: relative; z-index: 2; display: block; margin: 0; padding: 10px 14px 6px; text-align: center; }
+.commander-intro .titre-page { max-width: none; margin: 0; font-size: clamp(1.95rem, 9.4vw, 4.6rem); line-height: 1; }
+.commander-intro__geste { margin: 6px 0 0; font-weight: 800; }
+.filtres { justify-content: safe center; gap: 6px; margin: 0; padding: 6px 12px 12px; } .filtre { min-height: 44px; padding: 8px 13px; gap: 5px; border: 0; background: rgb(255 250 240 / .94); font-size: .93rem; } .filtre__nb { min-width: 20px; padding: 0 4px; }
+
+/* ---------- Le comptoir : la boîte a sa place, le décor est autour ---------- */
+.ma-boite { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; margin: 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); text-align: center; background: #EAD9BB url(../img/etal/comptoir.webp) 50% 0 / max(100%, 560px) auto; border-top: 5px solid #C98F4F; box-shadow: 0 -12px 22px -8px rgb(60 25 5 / .45); }
+.ma-boite h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ma-boite__plan { display: flex; align-items: flex-end; justify-content: center; gap: 12px; }
+.ma-boite__scene { position: relative; width: min(56vw, 250px); }
+.caisse { position: relative; width: min(25vw, 112px); margin-bottom: -2px; } .caisse img { display: block; width: 100%; height: auto; filter: drop-shadow(0 7px 5px rgb(60 25 5 / .4)); }
+.caisse__ecran { position: absolute; left: 10%; right: 25%; top: 15.6%; height: 10.4%; display: grid; place-items: center; margin: 0; color: #A8201A; } .caisse__ecran strong { font: 700 1.16rem/1 var(--font-titre); font-stretch: 75%; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.boite { position: relative; display: block; aspect-ratio: 900 / 614; filter: drop-shadow(0 9px 8px rgb(60 25 5 / .42)); }
+.boite__fond { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.boite__couvercle { position: absolute; inset: -2%; width: 104%; height: 104%; } .boite__couvercle > img:first-child { display: block; width: 100%; height: 100%; max-width: none; }
+.boite__sceau { position: absolute; left: 56%; top: 59%; width: 21%; height: auto; transform: translate(-50%, -50%) rotate(-6deg); }
+.boite__piece { position: absolute; width: 29.5%; height: 43%; max-width: none; object-fit: contain; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 2px rgb(60 25 5 / .45)); }
+.boite [hidden] { display: none; }
+.boite--part { position: fixed; z-index: 60; margin: 0; pointer-events: none; transform-origin: 0 0; }
+.boite--attend { outline: 4px dashed var(--marque-vert); outline-offset: 6px; border-radius: 6px; }
+.boites-pretes { display: flex; justify-content: safe center; gap: 8px; height: 40px; margin: 10px 0 0; padding: 0; list-style: none; overflow: auto hidden; scrollbar-width: none; } .boites-pretes[hidden] { display: none; }
+.boites-pretes li { position: relative; flex: none; } .boites-pretes img { display: block; height: 38px; width: auto; filter: drop-shadow(0 3px 2px rgb(60 25 5 / .4)); } .boites-pretes span { position: absolute; inset: 0; display: grid; place-items: center; font: 700 1.15rem/1 var(--font-titre); color: var(--titre-rouge); }
+.ma-boite__pied { margin-top: 10px; }
+.ma-boite__texte { margin: 0 0 6px; font-weight: 800; font-size: .95rem; line-height: 1.2; }
+.ma-boite .btn { width: 100%; max-width: 460px; min-height: 56px; font-size: 1.2rem; background: var(--action-gourmand); color: #fff; box-shadow: 0 7px 14px -5px rgb(110 15 10 / .7); } .ma-boite .btn[aria-disabled="true"] { opacity: 1; filter: none; background: #6B5547; color: #FFF6E9; box-shadow: none; }
+.ma-boite__nb { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 99px; background: #fff; color: var(--action-gourmand); font-size: .98rem; font-weight: 900; } .ma-boite__nb[hidden] { display: none; }
+html.clavier-ouvert .ma-boite { display: none; }
+.page-commander .toast, body.a-panier .toast { bottom: 300px; }
+
+@media (max-width: 559px) { .filtre__nb { display: none; } .filtre { padding: 8px 12px; } }
+.page-commander .entete-app__logo { display: grid; place-items: center; width: 66px; height: 66px; margin: 0; border-radius: 50%; background: rgb(255 250 240 / .94); } .page-commander .entete-app__logo img { height: 48px; width: auto; }
+
+/* ---------- La main ---------- */
+.main { position: fixed; left: 0; top: 0; z-index: 400; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.main__piece { position: absolute; left: 0; top: 0; max-width: none; object-fit: contain; transform: translate(-50%, -50%); filter: drop-shadow(0 14px 9px rgb(60 20 0 / .35)); }
+.main__gant { position: absolute; transform-origin: 18% 35%; filter: drop-shadow(0 16px 10px rgb(60 20 0 / .28)); } .main__gant img { display: block; width: 100%; height: auto; max-width: none; } .main__gant img + img { position: absolute; inset: 0; }
+
+/* ---------- Ardoise : la suite ---------- */
+.ardoise { position: relative; margin: 26px 14px 0; padding: 22px 20px 24px; border: 10px solid #A8743D; border-radius: 12px; background: #2E3A33; color: #FFF6E9; box-shadow: 0 12px 20px -8px rgb(60 25 5 / .6); }
+.ardoise h2 { margin: 0 0 12px; font-size: 2rem; color: #FFF6E9; } .ardoise ol { display: grid; gap: 10px; margin: 0 0 16px; padding-left: 1.3em; font-weight: 800; font-size: 1.05rem; } .ardoise p { margin: 0; font-size: .92rem; line-height: 1.45; }
+.page-commander .page { padding-bottom: calc(330px + env(safe-area-inset-bottom, 0px)); }
+
+.boite-finale { width: min(230px, 62%); margin: 16px auto 18px; }
+.produit-modal[data-detoure="oui"] .produit-modal__media { background: var(--fond); } .produit-modal[data-detoure="oui"] .produit-modal__img { padding: 6%; object-fit: contain; }
+.voile { position: fixed; inset: 0; z-index: 300; background: var(--marque-creme); pointer-events: none; display: none; } .voile[data-montre] { display: block; }
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+@media (max-height: 700px) and (max-width: 639px) { .ma-boite__scene { width: 46vw; } .caisse { width: 21vw; } .ma-boite__pied { margin-top: 7px; } .ma-boite .btn { min-height: 50px; } }
+@media (min-width: 560px) and (max-width: 999px) { .catalogue-grille { --cols: 4; --rang: 31cqw; } .commander-intro .titre-page { font-size: 3.4rem; } }
+@media (max-height: 520px) and (max-width: 999px) { .ma-boite { position: relative; margin-top: 20px; } .page-commander .page { padding-bottom: 20px; } }
+@media (min-width: 1000px) {
+  .monde { background-image: url(../img/monde/verger-d.webp); }
+  .page-commander .page { padding-bottom: 60px; }
+  .store { height: clamp(150px, 15vw, 215px); margin-inline: 0; } .store__toile { position: absolute; bottom: 0; }
+  .etal { display: grid; grid-template-columns: minmax(0, 1fr) min(33vw, 520px, (100vh - 28px) * .667); gap: 0 clamp(14px, 1.6vw, 28px); align-items: start; max-width: 1560px; margin: 0 auto; padding: 14px clamp(16px, 2.4vw, 44px) 0; }
+  .commander-intro { padding: 0 0 4px; } .commander-intro .titre-page { font-size: clamp(2.6rem, 4.3vw, 4.4rem); } .commander-intro__geste { font-size: 1.15rem; }
+  .catalogue-grille { --cols: 5; --rang: 21.5cqw; padding-inline: 5.5cqw; background-image: url(../img/etal/rang-d.webp); background-size: 100% calc(var(--rang) * 2); border-radius: 10px; }
+  .produit-carte__media { inset: 0 5% 20%; } .produit-carte__contenu { left: 5%; right: 5%; top: 81.5%; padding: 5px 4px 6px; } .produit-carte__img { width: 74%; margin-left: -37%; } .produit-carte__nom { font-size: clamp(.86rem, 1.2vw, 1.25rem); } .produit-carte__prix { font-size: 1.08rem; } .produit-carte__prix--message { font-size: .84rem; } .produit-carte__plus { width: 38px; height: 38px; } .produit-carte__neuf { font-size: .82rem; }
+  .ma-boite { position: sticky; top: 14px; bottom: auto; z-index: 5; aspect-ratio: 2 / 3; display: grid; grid-template-rows: 74.5% auto auto; align-content: start; padding: 0 7%; border: 0; border-radius: 14px; background: #EAD9BB url(../img/etal/comptoir-d.webp) 50% 50% / cover; box-shadow: 0 22px 34px -12px rgb(60 25 5 / .55); }
+  .ma-boite__plan { position: relative; display: block; } .ma-boite__scene { position: absolute; left: 0; width: 100%; top: 38.5%; } .caisse { position: absolute; left: 33%; width: 37%; top: 2%; margin: 0; } .caisse__ecran strong { font-size: clamp(1.1rem, 1.75vw, 1.7rem); }
+  .boites-pretes { height: 50px; margin: 0 0 6px; } .boites-pretes img { height: 47px; } .ma-boite__pied { margin: 0; } .ma-boite__texte { width: fit-content; margin: 0 auto 8px; padding: 3px 14px 4px; border-radius: 99px; background: rgb(255 250 240 / .92); font-size: 1.05rem; } .ma-boite .btn { min-height: 62px; font-size: 1.35rem; }
+  .ardoise { max-width: 1000px; margin: 40px auto 0; } .ardoise ol { grid-template-columns: repeat(3, 1fr); gap: 34px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .page-commander .produit-carte__media { cursor: url(../img/etal/main-ouverte-curseur.png) 13 25, grab; } .page-commander .produit-carte__media:active { cursor: url(../img/etal/main-prend-curseur.png) 13 25, grabbing; }
+  .main-prise, .main-prise * { cursor: none !important; }
+  .produit-carte:hover .produit-carte__img { transform: translateY(-6%) rotate(-3deg); transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+}

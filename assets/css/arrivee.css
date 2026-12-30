@@ -1,0 +1,23 @@
+/* Arrivée et chargement (30/12/2026). Tout est en photo ; le code ne fait que déplacer. */
+.arrivee { display: none; }
+html[data-arrivee] .arrivee { display: block; position: fixed; inset: 0; z-index: 500; overflow: hidden; cursor: pointer; contain: strict; }
+html[data-arrivee], html[data-arrivee] body { overflow: hidden; }
+.arrivee__fond { position: absolute; inset: 0; background: #F0E3CE; overflow: hidden; }
+.arrivee__plateau { --l: max(110vw, 122svh); position: absolute; left: 50%; top: 52%; width: var(--l); aspect-ratio: 1.5; transform: translate(-50%, -50%); transform-origin: 52.6% 56%; will-change: transform; }
+.arrivee__plateau img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; visibility: hidden; will-change: transform; }
+.arrivee__plateau [data-a="fraise"] { transform-origin: 34% 21%; }
+.arrivee__plateau [data-a="main-g"] { transform-origin: 0 80%; } .arrivee__plateau [data-a="main-d"] { transform-origin: 100% 80%; }
+.arrivee__plateau [data-a="ouvert-g"] { transform-origin: 0 60%; } .arrivee__plateau [data-a="ouvert-d"] { transform-origin: 100% 60%; }
+.arrivee__plateau [data-a="fil"] { transform-origin: 52.6% 58%; }
+.arrivee__plateau .arrivee__branche { inset: auto; width: 74%; height: auto; left: 1.5%; top: -45%; transform-origin: 46% 0; }
+.arrivee__mot { position: absolute; left: 0; right: 0; text-align: center; font-size: min(9.6vw, 17svh); line-height: .92; white-space: nowrap; color: #34251F; }
+/* le contour crème se fond dans la page et détache le mot quand il passe devant la fraise */
+.arrivee__mot.titre { -webkit-text-stroke: .2em #F0E3CE; paint-order: stroke fill; }
+.arrivee__mot .l { transform: scale(0); will-change: transform; }
+.arrivee__mot--1 { top: clamp(10px, 2svh, 24px); } .arrivee__mot--2 { bottom: clamp(16px, 3svh, 34px); }
+.arrivee__creme { position: absolute; left: 50%; top: 0; width: max(100vw, 128svh); max-width: none; height: auto; visibility: hidden; will-change: transform; filter: drop-shadow(0 10px 18px rgb(70 30 10 / .28)); }
+.arrivee__passer { position: absolute; right: clamp(16px, 3.4vw, 56px); top: 16px; min-height: 46px; padding: 8px 20px; border: 0; border-radius: 99px; background: rgb(251 244 232 / .92); color: #34251F; font: 900 1rem/1 "Nunito", system-ui, sans-serif; cursor: pointer; }
+@media (max-width: 699px) { .arrivee__plateau { --l: max(186vw, 78svh); } .arrivee__mot { font-size: min(16.4vw, 11.5svh); } .arrivee__mot--1 { top: calc(76px + 5svh); } .arrivee__mot--2 { bottom: 13svh; } }
+
+.croque { position: absolute; left: 50%; top: 50%; width: min(34vw, 190px); aspect-ratio: 552 / 610; translate: -50% -50%; opacity: 0; }
+.croque[data-montre] { opacity: 1; } .croque img { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }

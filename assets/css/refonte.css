@@ -1,0 +1,124 @@
+/* Délices d’amour, refonte du 30/12/2026 : la boutique, les récompenses et le compte parlent la langue de la vitrine.
+   Chargée en dernier : bandeau de couleur à vague, vraies pièces détourées, une couleur par parfum, compositions entières. */
+[data-id="fraise"], [data-parfum="fraise"] { --fond: #CE2E28; --encre: #FFF6E9; }
+[data-id="pomme"], [data-parfum="pomme"] { --fond: #8FBD3A; --encre: #34251F; }
+[data-id="mangue"], [data-parfum="mangue"] { --fond: #F08A2A; --encre: #34251F; }
+[data-id="citron"], [data-parfum="citron"] { --fond: #F0BE2E; --encre: #34251F; }
+[data-id="framboise"], [data-parfum="framboise"] { --fond: #B51F47; --encre: #FFF6E9; }
+[data-id="cacao"], [data-parfum="cacao"] { --fond: #6E4026; --encre: #FFF6E9; }
+[data-id="peche"], [data-parfum="peche"] { --fond: #EF9573; --encre: #34251F; }
+[data-id="cacahuete"], [data-parfum="cacahuete"] { --fond: #C38A55; --encre: #34251F; }
+[data-id="pecan"], [data-parfum="pecan"] { --fond: #7A4B30; --encre: #FFF6E9; }
+[data-id="vanille"], [data-parfum="vanille"] { --fond: #D6B067; --encre: #34251F; }
+[data-id="pistache"], [data-parfum="pistache"] { --fond: #84B33A; --encre: #34251F; }
+[data-id="popcorn"], [data-parfum="popcorn"] { --fond: #E0A63C; --encre: #34251F; }
+.page-commander, .page-recompenses, .page-compte { --largeur: 1320px; overflow-x: clip; }
+.page-commander .page, .page-recompenses .page, .page-compte .page { padding-top: 0; }
+.titre-page .mot { display: inline-block; white-space: nowrap; }
+.titre-page .l { display: inline-block; }
+.entete-app { border-bottom: 0; }
+.entete-app__logo img { height: 52px; }
+
+/* ---------- Bandeau de page ---------- */
+.bandeau-page { position: relative; margin: 0 calc(50% - 50vw) clamp(56px, 7vw, 100px); padding: clamp(22px, 3.4vw, 52px) max(16px, calc(50vw - var(--largeur) / 2 + 16px)) clamp(6px, 1vw, 16px); background: var(--bande); color: var(--marque-brun); }
+.bandeau-page > .vague { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: clamp(26px, 5vw, 76px); rotate: 180deg; color: var(--bande); pointer-events: none; }
+.bandeau-page .titre-page { font-size: clamp(2.9rem, 8.4vw, 7.4rem); line-height: .94; max-width: 11ch; }
+.bandeau-page .sous-titre { margin-top: 16px; color: inherit; font-size: clamp(1rem, 1.3vw, 1.25rem); font-weight: 700; }
+.page-commander .bandeau-page { --bande: var(--marque-vert); display: grid; gap: 18px; align-content: end; }
+.page-recompenses .bandeau-page { --bande: #F2BE2E; } .page-compte .bandeau-page { --bande: #F28C28; }
+.bandeau-page.intro { display: grid; align-items: end; margin-top: 0; }
+.bandeau-page .intro__delice { width: clamp(92px, 17vw, 230px); margin-bottom: calc(clamp(20px, 3.4vw, 54px) * -1); position: relative; z-index: 1; filter: none; }
+.bandeau-page__fruits { display: none; }
+.bandeau-page .retrait { border: 0; background: rgb(251 244 232 / .92); }
+@media (min-width: 720px) {
+  .page-commander .bandeau-page { min-height: clamp(240px, 25vw, 390px); }
+  .bandeau-page__fruits { position: absolute; z-index: 1; right: max(16px, calc(50vw - var(--largeur) / 2 + 16px)); bottom: clamp(-60px, -3.6vw, -20px); display: flex; align-items: end; pointer-events: none; }
+  .bandeau-page__fruits img { width: clamp(170px, 21vw, 330px); height: auto; filter: drop-shadow(0 22px 18px rgb(20 50 0 / .35)); }
+  .bandeau-page__fruits img + img { width: clamp(130px, 16vw, 250px); margin-left: -4vw; }
+}
+
+@media (max-width: 359px) { .bandeau-page .titre-page { font-size: 2.45rem; } .bandeau-page .intro__delice { width: 78px; } }
+
+/* ---------- Catalogue ---------- */
+.filtres { margin-bottom: 18px; }
+.filtre { border: 0; min-height: 52px; padding: 10px 22px; background: var(--surface-carte); }
+.catalogue-grille { grid-template-columns: 1fr; gap: 12px; }
+.produit-carte { grid-template-columns: minmax(118px, 36%) 1fr; border: 0; border-radius: 28px; background: var(--surface-carte); box-shadow: none; }
+.produit-carte__media { aspect-ratio: auto; height: 100%; min-height: 168px; background: var(--fond); }
+.produit-carte__img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; filter: drop-shadow(0 12px 10px rgb(40 16 6 / .3)); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+.produit-carte__contenu { gap: 8px; padding: 16px 14px 14px 16px; }
+.produit-carte__nom { font-size: 1.7rem; line-height: 1; }
+.produit-carte__desc { display: block; overflow: visible; font-size: .97rem; font-weight: 600; line-height: 1.38; }
+.produit-carte__allergene { padding: 0; background: none; font-size: .88rem; }
+.produit-carte__action-ligne { padding-top: 8px; }
+.produit-carte__prix { font: 700 1.6rem/1 var(--font-titre); font-stretch: 75%; }
+.btn-ajouter { min-height: 48px; padding: 8px 18px 8px 13px; background: var(--action-gourmand); color: #fff; font-size: 1rem; }
+.btn-ajouter:hover { background: #A8201A; }
+.btn-ajouter.est-ajoute, .btn-ajouter.est-ajoute:hover { background: var(--surface-vert); color: var(--texte-vert); }
+.produit-carte__qte { right: 10px; bottom: 10px; min-width: 38px; height: 38px; font-size: 1rem; }
+@media (min-width: 640px) {
+  .catalogue-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 960px) {
+  .catalogue-grille { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .produit-carte { grid-template-columns: 1fr; grid-template-rows: auto 1fr; border-radius: 34px; }
+  .produit-carte__media { aspect-ratio: 1.22; height: auto; min-height: 0; }
+  .produit-carte__contenu { padding: 22px 22px 20px 24px; }
+  .produit-carte__nom { font-size: 2.5rem; } .produit-carte__desc { font-size: 1.08rem; } .produit-carte__prix { font-size: 2rem; }
+  .btn-ajouter { min-height: 54px; padding: 10px 24px 10px 18px; font-size: 1.06rem; }
+}
+@media (min-width: 1240px) { .catalogue-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } .produit-carte__media { aspect-ratio: 1.05; } .produit-carte__nom { font-size: 2.3rem; } }
+@media (hover: hover) and (pointer: fine) { .produit-carte:hover .produit-carte__img { transform: scale(1.09) rotate(-5deg); } }
+.etapes-commande { border: 0; border-radius: 34px; }
+.etapes-commande h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
+
+@media (max-width: 460px) { .filtres { gap: 6px; } .filtre { gap: 6px; padding: 10px 13px; font-size: .95rem; } }
+
+/* ---------- Fiche, panier ---------- */
+.produit-modal__titre { font-size: clamp(2.2rem, 5vw, 3.3rem); }
+.produit-modal__prix { font: 700 1.9rem/1 var(--font-titre); font-stretch: 75%; color: var(--titre-rouge); }
+.produit-modal__composition { padding: 0; border: 0; background: none; }
+.produit-modal__composition h3 { letter-spacing: 0; text-transform: none; font-size: .95rem; }
+.produit-modal__composition p { font-size: 1.1rem; font-weight: 600; }
+.panier-ligne { grid-template-columns: 78px minmax(0, 1fr) auto; }
+.panier-ligne__img { width: 78px; height: 78px; padding: 7px; border-radius: 20px; object-fit: contain; background: var(--fond); }
+.panier-ligne__nom { font-size: 1.45rem; }
+.panier-ligne__total, .panier-totaux__ligne--total strong { font-family: var(--font-titre); font-stretch: 75%; font-weight: 700; font-size: 1.4rem; }
+.panier-totaux { border: 0; }
+dialog.panier-drawer .feuille__tete h2, #message-titre { font-size: 2.1rem; }
+
+/* ---------- Récompenses : une ligne par palier ---------- */
+.page-recompenses .invitation, .page-compte .acces__demo { border: 0; border-radius: 34px; padding: clamp(22px, 3vw, 40px); box-shadow: none; }
+.page-recompenses .invitation { background: var(--surface-carte); }
+.invitation h2, .acces__demo h2 { font-size: clamp(1.7rem, 3vw, 2.6rem); }
+.paliers { gap: clamp(28px, 3vw, 44px); }
+.palier__cout { font: 700 2.6rem/1 var(--font-titre); font-stretch: 75%; }
+.palier__cout small { font: 800 1.05rem/1 var(--font-texte); }
+.recompense, .recompense[data-statut] { border: 0; border-radius: 28px; background: var(--fond); color: var(--encre); box-shadow: none; grid-template-rows: auto 1fr; overflow: hidden; }
+.recompense__media { position: relative; aspect-ratio: 1.12; background: none; }
+.recompense__media img { position: absolute; inset: 7% 9% 5%; width: 82%; height: 88%; filter: drop-shadow(0 12px 10px rgb(40 16 6 / .3)); }
+.recompense__texte { padding: 0 16px 16px; }
+.recompense__nom { font-size: 1.55rem; line-height: 1; font-weight: 700; font-stretch: 75%; }
+.recompense[data-statut] .recompense__etat { color: inherit; font-size: .92rem; }
+.recompense[data-statut="disponible"] { box-shadow: 0 0 0 4px var(--marque-brun); }
+.recompense[data-statut="reservee"] { box-shadow: 0 0 0 4px var(--marque-brun); }
+.palier__rangee { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.palier__rangee li:nth-child(3):last-child { grid-column: span 2; } .palier__rangee li:nth-child(3):last-child .recompense__media { aspect-ratio: 2; }
+.palier__rangee li:only-child { grid-column: span 2; } .palier__rangee li:only-child .recompense__media { aspect-ratio: 2; }
+@media (min-width: 860px) {
+  .palier { display: grid; grid-template-columns: 190px 1fr; gap: 24px; align-items: start; }
+  .palier__tete { display: grid; justify-content: start; gap: 14px; margin: 0; padding-top: 10px; }
+  .palier__cout { font-size: 5.6rem; line-height: .86; } .palier__cout small { display: block; margin-top: 10px; font-size: 1.2rem; }
+  .palier__rangee { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+  .palier__rangee li, .palier__rangee li:nth-child(3):last-child { grid-column: span 2; } .palier__rangee li:nth-child(3):last-child .recompense__media { aspect-ratio: 1.12; }
+  .palier__rangee:not(:has(li:nth-child(3))) li { grid-column: span 3; } .palier__rangee:not(:has(li:nth-child(3))) .recompense__media { aspect-ratio: 1.7; }
+  .palier__rangee li:only-child, .palier__rangee:not(:has(li:nth-child(3))) li:only-child { grid-column: 1 / -1; } .palier__rangee li:only-child .recompense__media { aspect-ratio: 3.2; }
+  .recompense__nom { font-size: 2rem; } .recompense__texte { padding: 0 22px 20px; }
+}
+.fr-scene { border-radius: 34px; background: var(--fond); aspect-ratio: 1.15; } .fr-scene::after { display: none; } .fr-img { width: 82%; height: 88%; }
+.fr-titre { font-size: clamp(2.2rem, 7vw, 3rem); } .fr-cout strong { font-family: var(--font-titre); font-stretch: 75%; }
+
+/* ---------- Compte ---------- */
+.page-compte .acces__demo { display: grid; gap: 14px; justify-items: start; }
+.page-compte .acces__demo .btn { width: auto; }
+@media (max-width: 599px) { .page-compte .acces__demo .btn, .page-recompenses .invitation .btn { width: 100%; } }

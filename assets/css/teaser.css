@@ -1,0 +1,50 @@
+/* Teaser « Psst… » : petit bouton verrouillé (chaîne + cadenas), bulle « Quelque chose se prépare… ».
+   Autonome (couleurs de la DA en dur) : chargé par la vitrine et par l’en-tête de l’application. Aucune boucle d’animation. */
+.psst { --p-brun: #34251F; --p-brun-doux: #6E5546; --p-creme: #FBF4E8; --p-vert: #3F7A12; --p-rouge: #C92A23;
+  position: relative; display: inline-flex; flex: none; }
+.psst__btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; min-width: 44px;
+  padding: 6px 13px 6px 9px; border: 1.5px dashed var(--p-brun-doux); border-radius: 999px; background: rgb(251 244 232 / .72);
+  color: var(--p-brun); font: 700 .95rem/1 "DynaPuff", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  letter-spacing: .01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s, border-color .2s; }
+.psst__btn:hover { background: var(--p-creme); border-color: var(--p-brun); }
+.psst__btn:focus-visible { outline: 3px solid var(--p-vert); outline-offset: 2px; }
+.psst__btn[aria-expanded="true"] { background: var(--p-creme); border-style: solid; border-color: var(--p-brun); }
+.psst__chaine { width: 22px; height: 10px; color: var(--p-vert); flex: none; margin-right: -3px; }
+.psst__verrou { width: 18px; height: 18px; color: var(--p-rouge); flex: none; }
+.psst__bulle { position: absolute; top: calc(100% + 10px); right: 0; z-index: 130; width: max-content; max-width: min(270px, calc(100vw - 24px));
+  padding: 13px 16px 14px; border-radius: 18px; border: 2px solid var(--p-brun); background: var(--p-creme); color: var(--p-brun);
+  text-align: left; box-shadow: 0 18px 30px -18px rgb(52 37 31 / .55); }
+.psst__bulle[hidden] { display: none; }
+.psst__bulle::before { content: ""; position: absolute; top: -8px; right: 24px; width: 12px; height: 12px; background: var(--p-creme);
+  border-left: 2px solid var(--p-brun); border-top: 2px solid var(--p-brun); transform: rotate(45deg); }
+.psst__titre { margin: 0 0 4px; font: 700 1.05rem/1.2 "DynaPuff", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif; color: var(--p-rouge); }
+.psst__texte { margin: 0; font: 700 .95rem/1.35 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--p-brun-doux); }
+/* Une seule apparition douce, seulement si les animations sont actives. */
+html[data-motion="on"] .psst__bulle:not([hidden]) { animation: psst-apparait .22s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes psst-apparait { from { opacity: 0; transform: translateY(-4px); } }
+html[data-motion="calme"] .psst__btn { transition: none; }
+@media (prefers-reduced-motion: reduce) { .psst__btn { transition: none; } .psst__bulle:not([hidden]) { animation: none !important; } }
+/* Sans JavaScript, le bouton ne ferait rien : on ne l’affiche pas. */
+.no-js .psst { display: none; }
+
+/* Vitrine, menu déplié (≤ 1080 px) : le teaser vit dans le menu, la bulle s’ouvre dans le flux (aucun chevauchement). */
+@media (max-width: 1080px) {
+  .nav .psst { flex-direction: column; align-items: flex-start; align-self: flex-start; }
+  .nav .psst__bulle { position: static; margin-top: 12px; max-width: 100%; }
+  .nav .psst__bulle::before { right: auto; left: 22px; }
+}
+/* En-tête de l’application, très petit écran : le mot passe en lecture d’écran, le cadenas et la chaîne restent visibles. */
+@media (max-width: 359px) {
+  .entete-app .psst__btn { padding: 6px 8px; }
+  .entete-app .psst__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* En-tête de l’application sur mobile (< 900 px) : le panier est à droite du bouton ; la bulle s’ancre au bord droit de l’en-tête. */
+@media (max-width: 899px) {
+  .entete-app .psst { position: static; }
+  .entete-app .psst__bulle { top: calc(100% + 6px); right: 12px; }
+  .entete-app .psst__bulle::before { display: none; }
+}
+
+/* Vitrine refondue, menu déplié sur téléphone et tablette : bulle dans le flux, sous le bouton. */
+@media (max-width: 959px) { .tete__nav .psst { flex-direction: column; align-items: flex-start; } .tete__nav .psst__bulle { position: static; margin-top: 12px; max-width: 100%; } .tete__nav .psst__bulle::before { display: none; } }

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Commander en Click &amp; Collect — Délices d’amour (Cluses &amp; Marnaz)</title>
+  <meta name="description" content="Commandez vos pâtisseries trompe-l’œil artisanales sans compte : retrait à Cluses / Marnaz, règlement au retrait, confirmation par message Instagram.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F0E3CE">
+  <link rel="icon" href="assets/img/marque/icone-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/marque/icone-180.png">
+  <link rel="preload" href="assets/fonts/dynapuff-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nunito-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/marque/logo-160.webp">
+  <link rel="preload" as="image" href="assets/img/fruits/fraise-fs.webp">
+  <link rel="preload" as="image" href="assets/img/etal/cagette.webp">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/commander.css">
+  <link rel="stylesheet" href="assets/css/refonte.css">
+  <link rel="stylesheet" href="assets/css/arrivee.css">
+  <link rel="stylesheet" href="assets/css/vitrine-commande.css">
+  <script>
+    (function (d) {
+      d.classList.replace('no-js', 'js');
+      var choix = null;
+      try { choix = localStorage.getItem('delices-animations'); } catch (e) {}
+      var reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      d.setAttribute('data-motion', choix === 'on' ? 'on' : choix === 'calme' ? 'calme' : (reduit ? 'calme' : 'on'));
+      d.setAttribute('data-reduit', reduit ? 'oui' : 'non');
+    })(document.documentElement);
+  </script>
+  <script type="module" src="assets/js/commander.js"></script>
+</head>
+<body class="page-commander">
+  <a class="skip" href="#catalogue">Aller à l’étal</a>
+  <div class="voile" data-voile aria-hidden="true"><div class="croque"><img src="assets/img/fruits/fraise-ferme.webp" alt=""><img src="assets/img/arrivee/croc1.webp" alt=""><img src="assets/img/arrivee/croc2.webp" alt=""></div></div>
+
+  <link rel="stylesheet" href="assets/css/teaser.css">
+  <header class="entete-app">
+    <div class="entete-app__inner">
+      <a href="index.html" class="entete-app__retour app-header__retour" aria-label="Retour au site vitrine Délices d’amour"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vitrine</span></a>
+      <a href="index.html" class="entete-app__logo" aria-label="Délices d’amour, accueil du site"><img src="assets/img/marque/logo-160.webp" width="160" height="189" alt=""></a>
+      <div class="entete-app__droite">
+        <div class="psst" data-psst>
+          <button type="button" class="psst__btn" aria-expanded="false" aria-controls="psst-bulle" data-psst-btn>
+            <svg class="psst__chaine" viewBox="0 0 22 10" aria-hidden="true" focusable="false"><rect x="1" y="1.5" width="9" height="7" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5h7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <svg class="psst__verrou" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="10" width="14" height="10.5" rx="3" fill="currentColor"/><circle cx="12" cy="15" r="1.6" fill="#FBF4E8"/></svg>
+            <span class="psst__txt">Psst…</span>
+          </button>
+          <div class="psst__bulle" id="psst-bulle" hidden>
+            <p class="psst__titre">Quelque chose se prépare…</p>
+            <p class="psst__texte">Délice garde encore le secret.</p>
+          </div>
+        </div>
+        
+        <button type="button" class="entete-app__panier" id="header-cart-btn" aria-haspopup="dialog" aria-controls="drawer-panier" aria-label="Ouvrir le panier (vide)">
+          <svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="compteur nombre" data-cart-count data-vide="oui" aria-hidden="true">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <script type="module" src="assets/js/teaser.js"></script>
+
+  <main id="catalogue" class="page">
+    <div class="monde" aria-hidden="true"></div>
+    <div class="store">
+      <img class="store__toile" src="assets/img/etal/store.webp" width="1536" height="420" alt="" fetchpriority="high">
+    </div>
+    <noscript>
+      <p class="etat etat--info">Le panier a besoin de JavaScript. Vous pouvez aussi nous écrire directement sur Instagram : <a href="https://ig.me/m/delices.damour.74" rel="noopener">@delices.damour.74</a>.</p>
+    </noscript>
+
+    <div class="etat etat--erreur panneau-erreur" id="erreur-boutique" role="alert" hidden>
+      <svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3 2.5 20h19L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div>
+        <strong>Le panier n’a pas pu démarrer.</strong> Réessayez ; si cela persiste, écrivez-nous sur Instagram avec la liste de vos pâtisseries.
+        <div class="etat__actions">
+          <button type="button" class="btn btn--secondaire btn--sm" id="btn-reessayer-boutique">Réessayer</button>
+          <a class="btn btn--discret btn--sm" href="https://ig.me/m/delices.damour.74" target="_blank" rel="noopener">Écrire sur Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="etal">
+    <div class="etal__gauche">
+    <div class="commander-intro">
+      <h1 class="titre-page"><span class="sr-only">Composez votre boîte</span><span aria-hidden="true"><span class="mot"><span class="l" style="--i:0;rotate:-0.0deg;translate:0 0.002em">C</span><span class="l" style="--i:1;rotate:-1.9deg;translate:0 -0.009em">o</span><span class="l" style="--i:2;rotate:-0.3deg;translate:0 0.000em">m</span><span class="l" style="--i:3;rotate:-2.1deg;translate:0 0.013em">p</span><span class="l" style="--i:4;rotate:0.4deg;translate:0 -0.003em">o</span><span class="l" style="--i:5;rotate:-1.1deg;translate:0 0.010em">s</span><span class="l" style="--i:6;rotate:0.8deg;translate:0 -0.015em">e</span><span class="l" style="--i:7;rotate:-0.0deg;translate:0 -0.009em">z</span></span> <span class="mot"><span class="l" style="--i:8;rotate:0.8deg;translate:0 -0.012em">v</span><span class="l" style="--i:9;rotate:0.3deg;translate:0 -0.000em">o</span><span class="l" style="--i:10;rotate:-1.6deg;translate:0 -0.016em">t</span><span class="l" style="--i:11;rotate:2.2deg;translate:0 0.016em">r</span><span class="l" style="--i:12;rotate:-1.9deg;translate:0 -0.002em">e</span></span> <span class="mot"><span class="l" style="--i:13;rotate:2.2deg;translate:0 -0.011em">b</span><span class="l" style="--i:14;rotate:-0.4deg;translate:0 0.002em">o</span><span class="l" style="--i:15;rotate:0.8deg;translate:0 -0.008em">î</span><span class="l" style="--i:16;rotate:-1.6deg;translate:0 0.017em">t</span><span class="l" style="--i:17;rotate:-0.3deg;translate:0 -0.009em">e</span></span></span></h1>
+      <p class="commander-intro__geste">Touchez un trompe-l’œil, il va dans la boîte.</p>
+    </div>
+    <div class="filtres" role="group" aria-label="Trier l’étal">
+      <button type="button" class="filtre" data-filter="all" aria-pressed="true">Tous <span class="filtre__nb nombre" aria-hidden="true">19</span></button>
+      <button type="button" class="filtre" data-filter="fruite" aria-pressed="false">Fruités <span class="filtre__nb nombre" aria-hidden="true">6</span></button>
+      <button type="button" class="filtre" data-filter="gourmand" aria-pressed="false">Gourmands <span class="filtre__nb nombre" aria-hidden="true">6</span></button>
+      <button type="button" class="filtre" data-filter="nouveau" aria-pressed="false">Nouveautés <span class="filtre__nb nombre" aria-hidden="true">7</span></button>
+    </div>
+    <section class="catalogue-section" aria-labelledby="titre-liste">
+      <h2 class="sr-only" id="titre-liste">Nos trompe-l’œil</h2>
+      <ul class="catalogue-grille" id="catalogue-grille">
+        <li class="produit-carte" data-id="fraise" data-categorie="fruite">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="fraise" aria-label="Mettre Fraise dans ma boîte, 5 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/fraise-fs.webp" alt="" width="320" height="320" decoding="async" fetchpriority="high">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="fraise" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Fraise</h3>
+            <span class="produit-carte__prix nombre">5&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="fraise" aria-label="Fraise : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="pomme" data-categorie="fruite">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="pomme" aria-label="Mettre Pomme verte dans ma boîte, 5 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/pomme-fs.webp" alt="" width="320" height="320" decoding="async" fetchpriority="high">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="pomme" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Pomme verte</h3>
+            <span class="produit-carte__prix nombre">5&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="pomme" aria-label="Pomme verte : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="mangue" data-categorie="fruite">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="mangue" aria-label="Mettre Mangue dans ma boîte, 5 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/mangue-fs.webp" alt="" width="320" height="320" decoding="async" fetchpriority="high">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="mangue" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Mangue</h3>
+            <span class="produit-carte__prix nombre">5&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="mangue" aria-label="Mangue : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="citron" data-categorie="fruite">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="citron" aria-label="Mettre Citron dans ma boîte, 6 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/citron-fs.webp" alt="" width="320" height="320" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="citron" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Citron</h3>
+            <span class="produit-carte__prix nombre">6&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="citron" aria-label="Citron : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="framboise" data-categorie="fruite">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="framboise" aria-label="Mettre Framboise dans ma boîte, 6 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/framboise-fs.webp" alt="" width="320" height="320" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="framboise" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Framboise</h3>
+            <span class="produit-carte__prix nombre">6&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="framboise" aria-label="Framboise : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="cacao" data-categorie="gourmand">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="cacao" aria-label="Mettre Fève de cacao dans ma boîte, 6 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/cacao-fs.webp" alt="" width="320" height="320" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="cacao" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Fève de cacao</h3>
+            <span class="produit-carte__prix nombre">6&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="cacao" aria-label="Fève de cacao : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="peche" data-categorie="fruite">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="peche" aria-label="Mettre Pêche dans ma boîte, 7 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/peche-fs.webp" alt="" width="320" height="320" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="peche" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Pêche</h3>
+            <span class="produit-carte__prix nombre">7&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="peche" aria-label="Pêche : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="cacahuete" data-categorie="gourmand">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="cacahuete" aria-label="Mettre Cacahuète dans ma boîte, 7 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/cacahuete-fs.webp" alt="" width="320" height="320" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="cacahuete" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Cacahuète</h3>
+            <span class="produit-carte__prix nombre">7&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="cacahuete" aria-label="Cacahuète : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="pecan" data-categorie="gourmand">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="pecan" aria-label="Mettre Pécan dans ma boîte, 7 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/pecan-fs.webp" alt="" width="320" height="320" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="pecan" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Pécan</h3>
+            <span class="produit-carte__prix nombre">7&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="pecan" aria-label="Pécan : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="vanille" data-categorie="gourmand">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="vanille" aria-label="Mettre Vanille dans ma boîte, 8 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/vanille-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="vanille" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Vanille</h3>
+            <span class="produit-carte__prix nombre">8&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="vanille" aria-label="Vanille : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="pistache" data-categorie="gourmand">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="pistache" aria-label="Mettre Pistache dans ma boîte, 8 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/pistache-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="pistache" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Pistache</h3>
+            <span class="produit-carte__prix nombre">8&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="pistache" aria-label="Pistache : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="popcorn" data-categorie="gourmand">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="popcorn" aria-label="Mettre Pop-corn dans ma boîte, 9 €">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/popcorn-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="popcorn" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu">
+            <h3 class="produit-carte__nom">Pop-corn</h3>
+            <span class="produit-carte__prix nombre">9&nbsp;€</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="popcorn" aria-label="Pop-corn : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="amande" data-categorie="nouveau">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="amande" aria-label="Mettre Amande dans ma boîte, prix en message">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/amande-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="amande" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu"><span class="produit-carte__neuf">Nouveau</span>
+            <h3 class="produit-carte__nom">Amande</h3>
+            <span class="produit-carte__prix nombre produit-carte__prix--message">prix en message</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="amande" aria-label="Amande : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="myrtille" data-categorie="nouveau">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="myrtille" aria-label="Mettre Myrtille dans ma boîte, prix en message">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/myrtille-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="myrtille" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu"><span class="produit-carte__neuf">Nouveau</span>
+            <h3 class="produit-carte__nom">Myrtille</h3>
+            <span class="produit-carte__prix nombre produit-carte__prix--message">prix en message</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="myrtille" aria-label="Myrtille : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="couronne" data-categorie="nouveau">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="couronne" aria-label="Mettre Couronne dans ma boîte, prix en message">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/couronne-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="couronne" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu"><span class="produit-carte__neuf">Automne</span>
+            <h3 class="produit-carte__nom">Couronne</h3>
+            <span class="produit-carte__prix nombre produit-carte__prix--message">prix en message</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="couronne" aria-label="Couronne : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="barre" data-categorie="nouveau">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="barre" aria-label="Mettre Barre d’automne dans ma boîte, prix en message">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/barre-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="barre" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu"><span class="produit-carte__neuf">Automne</span>
+            <h3 class="produit-carte__nom">Barre d’automne</h3>
+            <span class="produit-carte__prix nombre produit-carte__prix--message">prix en message</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="barre" aria-label="Barre d’automne : voir l’intérieur (contient des fruits à coque)"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="boule-rouge" data-categorie="nouveau">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="boule-rouge" aria-label="Mettre Boule rouge dans ma boîte, prix en message">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/boule-rouge-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="boule-rouge" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu"><span class="produit-carte__neuf">Noël</span>
+            <h3 class="produit-carte__nom">Boule rouge</h3>
+            <span class="produit-carte__prix nombre produit-carte__prix--message">prix en message</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="boule-rouge" aria-label="Boule rouge : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="boule-creme" data-categorie="nouveau">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="boule-creme" aria-label="Mettre Boule crème dans ma boîte, prix en message">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/boule-creme-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="boule-creme" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu"><span class="produit-carte__neuf">Noël</span>
+            <h3 class="produit-carte__nom">Boule crème</h3>
+            <span class="produit-carte__prix nombre produit-carte__prix--message">prix en message</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="boule-creme" aria-label="Boule crème : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+        <li class="produit-carte" data-id="boule-verte" data-categorie="nouveau">
+          <button type="button" class="produit-carte__media" data-action="ajouter" data-id="boule-verte" aria-label="Mettre Boule verte dans ma boîte, prix en message">
+            <img class="produit-carte__cagette" src="assets/img/etal/cagette.webp" width="420" height="308" alt="" loading="lazy" decoding="async">
+            <img class="produit-carte__img" src="assets/img/fruits/boule-verte-fs.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            <img class="produit-carte__cagette produit-carte__cagette--avant" src="assets/img/etal/cagette-avant.webp" width="420" height="308" alt="" decoding="async">
+            <span class="produit-carte__plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <span class="produit-carte__qte nombre" data-qty-badge="boule-verte" aria-hidden="true" hidden>0</span>
+          </button>
+          <div class="produit-carte__contenu"><span class="produit-carte__neuf">Noël</span>
+            <h3 class="produit-carte__nom">Boule verte</h3>
+            <span class="produit-carte__prix nombre produit-carte__prix--message">prix en message</span>
+          </div>
+          <button type="button" class="produit-carte__info" data-action="detail" data-id="boule-verte" aria-label="Boule verte : voir l’intérieur"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </li>
+      </ul>
+    </section>
+    </div>
+    <aside class="ma-boite" aria-labelledby="titre-boite">
+      <h2 id="titre-boite"><span class="sr-only">Ma boîte</span><span aria-hidden="true"><span class="mot"><span class="l" style="--i:0;rotate:-0.0deg;translate:0 0.002em">M</span><span class="l" style="--i:1;rotate:-1.9deg;translate:0 -0.009em">a</span></span> <span class="mot"><span class="l" style="--i:2;rotate:-0.3deg;translate:0 0.000em">b</span><span class="l" style="--i:3;rotate:-2.1deg;translate:0 0.013em">o</span><span class="l" style="--i:4;rotate:0.4deg;translate:0 -0.003em">î</span><span class="l" style="--i:5;rotate:-1.1deg;translate:0 0.010em">t</span><span class="l" style="--i:6;rotate:0.8deg;translate:0 -0.015em">e</span></span></span></h2>
+      <div class="ma-boite__plan">
+        <div class="ma-boite__scene"><div data-ma-boite></div></div>
+        <div class="caisse"><img src="assets/img/etal/caisse.webp" width="420" height="420" alt=""><p class="caisse__ecran"><strong data-boite-total>0&nbsp;€</strong></p></div>
+      </div>
+      <ul class="boites-pretes" data-boites-pretes aria-label="Boîtes prêtes" hidden></ul>
+      <div class="ma-boite__pied" data-boite-pied>
+        <p class="ma-boite__texte" data-boite-texte>Votre boîte est vide.</p>
+        <button type="button" class="btn btn--lg" id="btn-ma-boite" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer-panier" aria-disabled="true"><span data-boite-action>Commander</span><span class="ma-boite__nb nombre" data-boite-pieces hidden></span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </aside>
+    </div>
+
+    <section class="ardoise" aria-labelledby="titre-etapes">
+      <h2 id="titre-etapes">Et après ?</h2>
+      <ol>
+        <li>Votre message est écrit pour vous : envoyez-le sur Instagram.</li>
+        <li>On vous répond avec l’adresse et un créneau.</li>
+        <li>Vous venez à Cluses / Marnaz et vous réglez en espèces.</li>
+      </ol>
+      <p>Sans compte, sans paiement en ligne, sans livraison. Les parfums changent selon les fournées. Lait dans les recettes, fruits à coque selon les parfums : en cas d’allergie, demandez avant de commander.</p>
+    </section>
+  </main>
+  <dialog class="feuille produit-modal" id="modal-fiche" aria-labelledby="modal-titre">
+    <div class="produit-modal__boite">
+      <button type="button" class="btn-fermer produit-modal__fermer" id="modal-fiche-fermer" aria-label="Fermer la fiche"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <div class="produit-modal__defile">
+      <div class="produit-modal__media">
+        <img class="produit-modal__img" id="modal-img" src="assets/img/parfums/fraise-900.webp" alt="" width="900" height="900" decoding="async">
+      </div>
+      <div class="produit-modal__corps">
+        <div class="produit-modal__entete">
+          <h2 class="produit-modal__titre" id="modal-titre">Fraise</h2>
+          <span class="produit-modal__prix nombre" id="modal-prix">5&nbsp;€</span>
+        </div>
+        <p class="produit-modal__cat"><span class="puce puce--gris" id="modal-cat">Fruité</span></p>
+        <div class="produit-modal__composition">
+          <h3>Composition</h3>
+          <p id="modal-desc">Croquant chocolat, mousse fraise, insert fraise et romarin.</p>
+        </div>
+        <p class="produit-modal__allergene" id="modal-noix" hidden><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3 2.5 20h19L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Contient des fruits à coque.</span></p>
+        <p class="note produit-modal__note">Liste complète des allergènes et disponibilités : confirmées par la boutique en message.</p>
+        <div class="produit-modal__pied-fixe">
+          <div class="produit-modal__selection">
+            <span class="produit-modal__label-qty" id="label-qte-fiche">Quantité</span>
+            <div class="stepper" role="group" aria-labelledby="label-qte-fiche">
+              <button type="button" class="stepper__btn" id="modal-qty-minus" aria-label="Une de moins" aria-disabled="true"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+              <span class="stepper__valeur nombre" id="modal-qty-val">1</span>
+              <button type="button" class="stepper__btn" id="modal-qty-plus" aria-label="Une de plus"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+          <button type="button" class="btn btn--principal btn--lg btn--bloc" id="modal-ajouter-btn">
+            <span>Mettre dans ma boîte</span><span aria-hidden="true">·</span><span id="modal-total-btn" class="nombre">5&nbsp;€</span>
+          </button>
+        </div>
+      </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="feuille panier-drawer" id="drawer-panier" aria-labelledby="panier-titre" data-etape="panier">
+    <div class="feuille__boite">
+      <section class="etape" id="etape-panier" aria-labelledby="panier-titre">
+        <header class="feuille__tete">
+          <h2 id="panier-titre" tabindex="-1">Ma commande <span class="panier-compte nombre" data-cart-count-label>(0)</span></h2>
+          <button type="button" class="btn-fermer" id="drawer-fermer-btn" aria-label="Fermer ma commande"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="feuille__corps">
+          <div class="etat etat--info annulation" id="annulation-retrait" hidden>
+            <svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <div><span id="annulation-texte"></span>
+              <div class="etat__actions"><button type="button" class="btn btn--secondaire btn--sm" id="btn-annuler-retrait">Annuler</button></div>
+            </div>
+          </div>
+          <div class="panier-vide" id="panier-vide">
+            <img src="assets/img/marque/delice-220.webp" width="220" height="321" alt="" class="panier-vide__delice" loading="lazy">
+            <h3>Votre boîte est vide</h3>
+            <p>Touchez un trompe-l’œil sur l’étal, il va dedans.</p>
+            <button type="button" class="btn btn--principal" id="panier-vide-cta">Revenir à l’étal</button>
+          </div>
+          <div class="panier-plein" id="panier-plein" hidden>
+            <ul class="panier-lignes" id="panier-lignes-liste" aria-label="Pâtisseries dans le panier"></ul>
+            <div class="panier-totaux">
+              <div class="panier-totaux__ligne"><span>Pièces</span><strong id="panier-total-pieces" class="nombre">0</strong></div>
+              <div class="panier-totaux__ligne panier-totaux__ligne--total"><span>Total à régler au retrait</span><strong id="panier-total-euros" class="nombre">0&nbsp;€</strong></div>
+              <p class="panier-totaux__note"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span><span id="note-prix" hidden>Les nouveautés sont comptées à part : leur prix vous est donné en message. </span>Demande à confirmer par message. Espèces au retrait, pas de livraison.</span></p>
+            </div>
+            <p class="note" id="note-stockage" hidden>Cette commande ne pourra pas être mémorisé sur cet appareil (stockage refusé) : il reste valable tant que la page est ouverte.</p>
+            <p class="note" id="note-import" hidden></p>
+          </div>
+        </div>
+        <footer class="feuille__pied" id="pied-panier" hidden>
+          <button type="button" class="btn btn--principal btn--lg btn--bloc" id="btn-preparer-message">
+            <span>Préparer mon message</span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </footer>
+      </section>
+
+      <section class="etape" id="etape-message" aria-labelledby="message-titre" hidden>
+        <header class="feuille__tete">
+          <button type="button" class="btn btn--discret btn--sm etape__retour" id="btn-retour-panier"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ma commande</span></button>
+          <button type="button" class="btn-fermer" data-fermer-panier aria-label="Fermer ma commande"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+        </header>
+        <div class="feuille__corps">
+          <h2 id="message-titre" tabindex="-1">Mon message</h2>
+          <div class="boite-finale" data-boite-finale></div>
+          <p class="message-resume" id="message-resume"></p>
+          <p class="note">La boutique vous répond sur Instagram pour confirmer les disponibilités et le créneau.</p>
+
+          <details class="depliant" id="details-precisions">
+            <summary>Prénom, créneau, remarque <span class="note">(facultatif)</span></summary>
+            <div class="depliant__corps">
+              <div class="champ">
+                <label for="client-nom">Prénom ou pseudo Instagram</label>
+                <input type="text" id="client-nom" class="saisie" placeholder="Ex. Sarah ou @sarah74" autocomplete="given-name" maxlength="60">
+              </div>
+              <div class="champ">
+                <label for="client-creneau">Jour et créneau souhaités</label>
+                <input type="text" id="client-creneau" class="saisie" placeholder="Ex. samedi vers 16 h" maxlength="80">
+              </div>
+              <div class="champ">
+                <label for="client-remarque">Remarque (cadeau, question…)</label>
+                <textarea id="client-remarque" class="saisie" rows="2" maxlength="300" aria-describedby="aide-remarque"></textarea>
+                <p class="aide" id="aide-remarque">Pour une allergie, posez la question : la boutique vous répond, rien n’est garanti d’avance.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="depliant" id="details-message">
+            <summary>Voir le message complet</summary>
+            <div class="depliant__corps">
+              <label for="recap-message-texte" class="sr-only">Message prêt à envoyer</label>
+              <textarea id="recap-message-texte" class="saisie recap-zone" readonly rows="9"></textarea>
+            </div>
+          </details>
+
+          <details class="depliant" id="details-options">
+            <summary>Autres façons d’envoyer</summary>
+            <div class="depliant__corps options-envoi">
+              <button type="button" class="btn btn--secondaire btn--bloc" id="btn-copier-recap"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="btn-copier-texte">Copier le message seulement</span></button>
+              <p class="recap-feedback is-hidden" id="recap-feedback" role="status"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Message copié.</span></p>
+              <button type="button" class="btn btn--secondaire btn--bloc is-hidden" id="btn-partager-texte"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Partager le texte avec une autre appli…</span></button>
+              <a href="https://ig.me/m/delices.damour.74" target="_blank" rel="noopener" class="btn btn--secondaire btn--bloc" id="lien-ig-direct"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Ouvrir la conversation Instagram</span></a>
+              <a href="https://www.instagram.com/delices.damour.74/" target="_blank" rel="noopener" class="btn btn--discret btn--bloc" id="lien-ig-web">Profil Instagram dans le navigateur</a>
+              <a href="https://www.snapchat.com/add/delicesdamours74" target="_blank" rel="noopener" class="btn btn--discret btn--bloc" id="lien-snap-direct"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 3.2c2.9 0 4.9 2.2 4.9 5v2.1l1.6-.5c.5-.1.9.4.6.8-.4.6-1.2 1-2 1.3.6 1.6 1.9 3 3.6 3.6.4.2.4.7 0 .9-.7.3-1.5.5-2.2.6l-.3 1.2c-1-.1-2-.1-2.9.4-.9.5-1.6 1.2-3.3 1.2s-2.4-.7-3.3-1.2c-.9-.5-1.9-.5-2.9-.4L5.5 17c-.7-.1-1.5-.3-2.2-.6-.4-.2-.4-.7 0-.9 1.7-.6 3-2 3.6-3.6-.8-.3-1.6-.7-2-1.3-.3-.4.1-.9.6-.8l1.6.5V8.2c0-2.8 2-5 4.9-5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Préférer Snapchat (@delicesdamours74)</span></a>
+            </div>
+          </details>
+        </div>
+        <footer class="feuille__pied pied-envoi">
+          <button type="button" class="btn btn--principal btn--lg btn--bloc" id="btn-copier-ouvrir-ig"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Copier et ouvrir Instagram</span></button>
+          <ol class="ig-gestes" id="ig-gestes">
+            <li>Le message est copié, la conversation s’ouvre.</li>
+            <li>Dans Instagram : appui long dans « Message… », puis <strong>Coller</strong>.</li>
+            <li>Relisez, puis touchez <strong>Envoyer</strong>.</li>
+          </ol>
+          <div class="etat-envoi" id="etat-envoi" role="status" aria-live="polite"></div>
+        </footer>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="annonces-sr" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <p class="toast" id="annonce" role="status" aria-live="polite"></p>
+  <script type="application/json" id="boutique-data">
+    [{"id":"fraise","nom":"Fraise","titre":"La fraise","prix":5,"prixCentimes":500,"categorie":"fruite","noix":false,"couleur":"#C92A23","composition":"Croquant chocolat, mousse fraise, insert fraise et romarin.","fruit":"assets/img/fruits/fraise-fs.webp","photo":"assets/img/parfums/fraise-480.webp","photoGrand":"assets/img/parfums/fraise-900.webp","photoAlt":"Fraise trompe-l’œil ouverte sur une assiette : coque rouge en éclats, mousse blanche, cœur fraise.","detoureAlt":"Fraise trompe-l’œil ouverte : coque rouge, mousse blanche et cœur fraise.","alt":"Fraise trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/fraise-os.webp"},{"id":"pomme","nom":"Pomme verte","titre":"La pomme verte","prix":5,"prixCentimes":500,"categorie":"fruite","noix":false,"couleur":"#3A7514","composition":"Composition détaillée sur demande, en message.","fruit":"assets/img/fruits/pomme-fs.webp","photo":"assets/img/parfums/pomme-480.webp","photoGrand":"assets/img/parfums/pomme-900.webp","photoAlt":"Pomme verte trompe-l’œil ouverte en deux : mousse blanche et cœur vert qui coule.","detoureAlt":"Pomme verte trompe-l’œil ouverte en deux : mousse blanche et cœur vert qui coule.","alt":"Pomme verte trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/pomme-os.webp"},{"id":"mangue","nom":"Mangue","titre":"La mangue","prix":5,"prixCentimes":500,"categorie":"fruite","noix":false,"couleur":"#B54A00","composition":"Croquant chocolat, mousse mangue, coulis de mangue et morceaux de mangue.","fruit":"assets/img/fruits/mangue-fs.webp","photo":"assets/img/parfums/mangue-480.webp","photoGrand":"assets/img/parfums/mangue-900.webp","photoAlt":"Mangue trompe-l’œil ouverte sur une assiette, coulis de mangue.","detoureAlt":"Mangue trompe-l’œil ouverte : mousse blanche et cœur mangue qui coule.","alt":"Mangue trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/mangue-os.webp"},{"id":"citron","nom":"Citron","titre":"Le citron","prix":6,"prixCentimes":600,"categorie":"fruite","noix":false,"couleur":"#8A6A00","composition":"Croquant chocolat, biscuit vanille, mousse citron, crémeux citron et suprêmes de citron.","fruit":"assets/img/fruits/citron-fs.webp","photo":"assets/img/parfums/citron-480.webp","photoGrand":"assets/img/parfums/citron-900.webp","photoAlt":"Citron trompe-l’œil ouvert, sa feuille verte, crémeux citron qui coule.","detoureAlt":"Citron trompe-l’œil ouvert avec sa feuille : mousse blanche et crémeux citron.","alt":"Citron trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/citron-os.webp"},{"id":"framboise","nom":"Framboise","titre":"La framboise","prix":6,"prixCentimes":600,"categorie":"fruite","noix":false,"couleur":"#A3173F","composition":"Croquant chocolat, mousse framboise, insert framboise et thym.","fruit":"assets/img/fruits/framboise-fs.webp","photo":"assets/img/parfums/framboise-480.webp","photoGrand":"assets/img/parfums/framboise-900.webp","photoAlt":"Framboise trompe-l’œil ouverte sur un papier Délices d’amour, cœur framboise coulant.","detoureAlt":"Framboise trompe-l’œil ouverte en deux : mousse rose et cœur framboise coulant.","alt":"Framboise trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/framboise-os.webp"},{"id":"cacao","nom":"Fève de cacao","titre":"La fève de cacao","prix":6,"prixCentimes":600,"categorie":"gourmand","noix":false,"couleur":"#6B3E26","composition":"Croquant chocolat, biscuit pépites de chocolat, mousse chocolat au lait.","fruit":"assets/img/fruits/cacao-fs.webp","photo":"assets/img/parfums/cacao-480.webp","photoGrand":"assets/img/parfums/cacao-900.webp","photoAlt":"Fèves de cacao trompe-l’œil sous un filet de chocolat qui coule.","detoureAlt":"Fèves de cacao trompe-l’œil sous un filet de chocolat qui coule.","alt":"Fève de cacao trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/cacao-os.webp"},{"id":"peche","nom":"Pêche","titre":"La pêche","prix":7,"prixCentimes":700,"categorie":"fruite","noix":false,"couleur":"#B4482C","composition":"Croquant chocolat, mousse pêche, compote pêche et romarin.","fruit":"assets/img/fruits/peche-fs.webp","photo":"assets/img/parfums/peche-480.webp","photoGrand":"assets/img/parfums/peche-900.webp","photoAlt":"Pêche trompe-l’œil ouverte : mousse blanche et cœur rose qui coule.","detoureAlt":"Pêche trompe-l’œil ouverte : mousse blanche et cœur rose qui coule.","alt":"Pêche trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/peche-os.webp"},{"id":"cacahuete","nom":"Cacahuète","titre":"La cacahuète","prix":7,"prixCentimes":700,"categorie":"gourmand","noix":true,"couleur":"#8A5A22","composition":"Croquant chocolat, caramel beurre salé, cacahuète torréfiée, croustillant cacahuète.","fruit":"assets/img/fruits/cacahuete-fs.webp","photo":"assets/img/parfums/cacahuete-480.webp","photoGrand":"assets/img/parfums/cacahuete-900.webp","photoAlt":"Cacahuète trompe-l’œil ouverte sur un lit de caramels, caramel coulant.","detoureAlt":"Cacahuète trompe-l’œil ouverte : cœur coulant au caramel.","alt":"Cacahuète trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/cacahuete-os.webp"},{"id":"pecan","nom":"Pécan","titre":"Le pécan","prix":7,"prixCentimes":700,"categorie":"gourmand","noix":true,"couleur":"#7A4020","composition":"Croquant chocolat, mousse pécan, praliné pécan, croustillant pécan.","fruit":"assets/img/fruits/pecan-fs.webp","photo":"assets/img/parfums/pecan-480.webp","photoGrand":"assets/img/parfums/pecan-900.webp","photoAlt":"Pécan trompe-l’œil ouvert sur une assiette : mousse claire et cœur praliné qui coule.","detoureAlt":"Pécan trompe-l’œil ouvert : mousse claire et cœur praliné qui coule.","alt":"Pécan trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/pecan-os.webp"},{"id":"vanille","nom":"Vanille","titre":"La vanille","prix":8,"prixCentimes":800,"categorie":"gourmand","noix":true,"couleur":"#5B3A22","composition":"Croquant chocolat, ganache montée vanille, praliné vanille, croustillant chocolat blanc.","fruit":"assets/img/fruits/vanille-fs.webp","photo":"assets/img/parfums/vanille-480.webp","photoGrand":"assets/img/parfums/vanille-900.webp","photoAlt":"Gousses de vanille trompe-l’œil, l’une ouverte sur sa ganache vanille.","detoureAlt":"Gousse de vanille trompe-l’œil ouverte sur sa ganache vanille.","alt":"Vanille trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/vanille-os.webp"},{"id":"pistache","nom":"Pistache","titre":"La pistache","prix":8,"prixCentimes":800,"categorie":"gourmand","noix":true,"couleur":"#4F6B12","composition":"Croquant chocolat, mousse pistache, cœur coulant praliné pistache.","fruit":"assets/img/fruits/pistache-fs.webp","photo":"assets/img/parfums/pistache-480.webp","photoGrand":"assets/img/parfums/pistache-900.webp","photoAlt":"Pistache trompe-l’œil ouverte sur une assiette, cœur coulant vert.","detoureAlt":"Pistache trompe-l’œil ouverte en deux : cœur coulant vert.","alt":"Pistache trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/pistache-os.webp"},{"id":"popcorn","nom":"Pop-corn","titre":"Le pop-corn","prix":9,"prixCentimes":900,"categorie":"gourmand","noix":true,"couleur":"#8A5F00","composition":"Croquant chocolat, mousse pop-corn, praliné pop-corn, morceaux de pop-corn.","fruit":"assets/img/fruits/popcorn-fs.webp","photo":"assets/img/parfums/popcorn-480.webp","photoGrand":"assets/img/parfums/popcorn-900.webp","photoAlt":"Pop-corn trompe-l’œil ouverts, caramel qui coule.","detoureAlt":"Pop-corn trompe-l’œil ouverts, caramel qui coule.","alt":"Pop-corn trompe-l'œil Délices d'amour","ouvert":"assets/img/fruits/popcorn-os.webp"},{"id":"amande","nom":"Amande","titre":"Amande","prix":null,"prixCentimes":null,"categorie":"nouveau","etiquette":"Nouveau","noix":true,"couleur":"#C99C6C","fond":"#C99C6C","encre":"#34251F","mot":"amande","art":"une","composition":"Vue sur notre Instagram. Recette, prix et disponibilité vous sont confirmés en message.","detoure":true,"photo":"assets/img/fruits/amande-ouvert.webp","photoGrand":"assets/img/fruits/amande-ouvert.webp","photoAlt":"Amande trompe-l’œil ouvert, on voit l’intérieur.","detoureAlt":"Amande trompe-l’œil.","alt":"Amande trompe-l’œil Délices d’amour","fruit":"assets/img/fruits/amande-fs.webp","ouvert":"assets/img/fruits/amande-os.webp"},{"id":"myrtille","nom":"Myrtille","titre":"Myrtille","prix":null,"prixCentimes":null,"categorie":"nouveau","etiquette":"Nouveau","noix":false,"couleur":"#2F4488","fond":"#2F4488","encre":"#FFF6E9","mot":"myrtille","art":"une","composition":"Vue sur notre Instagram. Recette, prix et disponibilité vous sont confirmés en message.","detoure":true,"photo":"assets/img/fruits/myrtille-ouvert.webp","photoGrand":"assets/img/fruits/myrtille-ouvert.webp","photoAlt":"Myrtille trompe-l’œil ouvert, on voit l’intérieur.","detoureAlt":"Myrtille trompe-l’œil.","alt":"Myrtille trompe-l’œil Délices d’amour","fruit":"assets/img/fruits/myrtille-fs.webp","ouvert":"assets/img/fruits/myrtille-os.webp"},{"id":"couronne","nom":"Couronne","titre":"Couronne","prix":null,"prixCentimes":null,"categorie":"nouveau","etiquette":"Automne","noix":true,"couleur":"#8E4F2C","fond":"#8E4F2C","encre":"#FFF6E9","mot":"couronne","art":"une","composition":"Vue sur notre Instagram. Recette, prix et disponibilité vous sont confirmés en message.","detoure":true,"photo":"assets/img/fruits/couronne-ouvert.webp","photoGrand":"assets/img/fruits/couronne-ouvert.webp","photoAlt":"Couronne trompe-l’œil ouvert, on voit l’intérieur.","detoureAlt":"Couronne trompe-l’œil.","alt":"Couronne trompe-l’œil Délices d’amour","fruit":"assets/img/fruits/couronne-fs.webp","ouvert":"assets/img/fruits/couronne-os.webp"},{"id":"barre","nom":"Barre d’automne","titre":"Barre d’automne","prix":null,"prixCentimes":null,"categorie":"nouveau","etiquette":"Automne","noix":true,"couleur":"#D98A3A","fond":"#D98A3A","encre":"#34251F","mot":"automne","art":"une","composition":"Vue sur notre Instagram. Recette, prix et disponibilité vous sont confirmés en message.","detoure":true,"photo":"assets/img/fruits/barre-ouvert.webp","photoGrand":"assets/img/fruits/barre-ouvert.webp","photoAlt":"Barre d’automne trompe-l’œil ouvert, on voit l’intérieur.","detoureAlt":"Barre d’automne trompe-l’œil.","alt":"Barre d’automne trompe-l’œil Délices d’amour","fruit":"assets/img/fruits/barre-fs.webp","ouvert":"assets/img/fruits/barre-os.webp"},{"id":"boule-rouge","nom":"Boule rouge","titre":"Boule rouge","prix":null,"prixCentimes":null,"categorie":"nouveau","etiquette":"Noël","noix":false,"couleur":"#A3201F","fond":"#A3201F","encre":"#FFF6E9","mot":"noël","art":"une","composition":"Vue sur notre Instagram. Recette, prix et disponibilité vous sont confirmés en message.","detoure":true,"photo":"assets/img/fruits/boule-rouge-ouvert.webp","photoGrand":"assets/img/fruits/boule-rouge-ouvert.webp","photoAlt":"Boule rouge trompe-l’œil ouvert, on voit l’intérieur.","detoureAlt":"Boule rouge trompe-l’œil.","alt":"Boule rouge trompe-l’œil Délices d’amour","fruit":"assets/img/fruits/boule-rouge-fs.webp","ouvert":"assets/img/fruits/boule-rouge-os.webp"},{"id":"boule-creme","nom":"Boule crème","titre":"Boule crème","prix":null,"prixCentimes":null,"categorie":"nouveau","etiquette":"Noël","noix":false,"couleur":"#DCC59A","fond":"#DCC59A","encre":"#34251F","mot":"noël","art":"une","composition":"Vue sur notre Instagram. Recette, prix et disponibilité vous sont confirmés en message.","detoure":true,"photo":"assets/img/fruits/boule-creme-ouvert.webp","photoGrand":"assets/img/fruits/boule-creme-ouvert.webp","photoAlt":"Boule crème trompe-l’œil ouvert, on voit l’intérieur.","detoureAlt":"Boule crème trompe-l’œil.","alt":"Boule crème trompe-l’œil Délices d’amour","fruit":"assets/img/fruits/boule-creme-fs.webp","ouvert":"assets/img/fruits/boule-creme-os.webp"},{"id":"boule-verte","nom":"Boule verte","titre":"Boule verte","prix":null,"prixCentimes":null,"categorie":"nouveau","etiquette":"Noël","noix":false,"couleur":"#1F5E3C","fond":"#1F5E3C","encre":"#FFF6E9","mot":"noël","art":"une","composition":"Vue sur notre Instagram. Recette, prix et disponibilité vous sont confirmés en message.","detoure":true,"photo":"assets/img/fruits/boule-verte-ouvert.webp","photoGrand":"assets/img/fruits/boule-verte-ouvert.webp","photoAlt":"Boule verte trompe-l’œil ouvert, on voit l’intérieur.","detoureAlt":"Boule verte trompe-l’œil.","alt":"Boule verte trompe-l’œil Délices d’amour","fruit":"assets/img/fruits/boule-verte-fs.webp","ouvert":"assets/img/fruits/boule-verte-os.webp"}]
+  </script>
+</body>
+</html>
