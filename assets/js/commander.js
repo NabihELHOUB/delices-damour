@@ -5,7 +5,7 @@
  * Rendu par clés : les lignes et cartes existantes sont mises à jour sur place (le focus ne se perd pas).
  */
 import {
-  $, $$, CLE_PANIER, QTE_MAX, DM_INSTAGRAM, euros, prixCourt, pieces, suivrePreferenceMouvement, mouvementCalme,
+  $, $$, CLE_PANIER, QTE_MAX, DM_INSTAGRAM, euros, prixCourt, pieces, suivrePreferenceMouvement, mouvementCalme, maxDe,
   normaliserPanier, lirePanierStocke, annoncer, ouvrirFeuille, fermerFeuille, brancherFeuille, flip, surveillerClavier,
 } from './app-coquille.js';
 import { ico } from './icones.js';
@@ -44,6 +44,9 @@ if (catalogue) demarrer(catalogue);
 function demarrer(catalogue) {
   const parId = new Map(catalogue.map(p => [p.id, p]));
   const ids = new Set(parId.keys());
+  const lots = new Map(catalogue.map(p => [p.id, p.lot || 1])); // les barres se prennent par 6
+  const lotDe = id => lots.get(id) || 1;
+  const plafond = id => maxDe(lotDe(id));
   const drawer = $('#drawer-panier');
   const fiche = $('#modal-fiche');
   const boiteBtn = $('#btn-ma-boite');
@@ -59,7 +62,7 @@ function demarrer(catalogue) {
   /* ---------- État du panier (identifiants + quantités seulement) ---------- */
   const lu = lirePanierStocke();
   let stockageOk = lu.ok;
-  const { lignes, rapport } = normaliserPanier(lu.valeur, ids);
+  const { lignes, rapport } = normaliserPanier(lu.valeur, ids, lots);
   let panier = lignes;
   if (rapport.ignores || rapport.bornes) {
     const note = $('#note-import');
@@ -97,7 +100,7 @@ function demarrer(catalogue) {
     if (enteteBtn.getAttribute('aria-disabled') !== 'true') {
       enteteBtn.setAttribute('aria-label', n ? `Ouvrir ma commande (${pieces(n)}, ${total})` : 'Ouvrir ma commande (vide)');
     }
-    compter($('[data-boite-total]'), centimes);
+    compter($('[data-boite-total]'), centimes, t.aConfirmer);
     boiteBtn.setAttribute('aria-disabled', n ? 'false' : 'true');
     $('[data-boite-pieces]').hidden = !n; $('[data-boite-pieces]').textContent = n;
     boiteBtn.setAttribute('aria-label', n ? `Commander ma boîte : ${pieces(n)}, ${total}` : 'Commander (votre boîte est vide)');
@@ -110,8 +113,8 @@ function demarrer(catalogue) {
       if (badge) { badge.hidden = q === 0; badge.textContent = q; }
       const btn = document.querySelector(`.produit-carte__media[data-id="${p.id}"]`);
       if (btn) {
-        btn.setAttribute('aria-label', `Mettre ${p.nom} dans ma boîte, ${prixDe(p)}${q ? ` (déjà ${q})` : ''}`);
-        btn.setAttribute('aria-disabled', q >= QTE_MAX ? 'true' : 'false');
+        btn.setAttribute('aria-label', `Mettre ${lotDe(p.id) > 1 ? `${lotDe(p.id)} ` : ''}${p.nom} dans ma boîte, ${prixDe(p)}${q ? ` (déjà ${q})` : ''}`);
+        btn.setAttribute('aria-disabled', q >= plafond(p.id) ? 'true' : 'false');
       }
     }
 
@@ -130,10 +133,11 @@ function demarrer(catalogue) {
   }
 
   /* Le total monte ou descend euro par euro, comme une caisse. */
-  function compter(el, centimes) {
+  function compter(el, centimes, aConfirmer) {
+    const ecrire = c => { el.textContent = aConfirmer ? (c ? `${prixCourt(c)} +` : 'message') : prixCourt(c); }; // « + » : une nouveauté sans prix est dans la boîte
     const de = Number(el.dataset.centimes || 0); el.dataset.centimes = centimes; clearInterval(el._compte);
-    if (mouvementCalme() || de === centimes) { el.textContent = prixCourt(centimes); return; }
-    let k = 0; const pas = 8; el._compte = setInterval(() => { k++; el.textContent = prixCourt(k >= pas ? centimes : Math.round((de + (centimes - de) * k / pas) / 100) * 100); if (k >= pas) clearInterval(el._compte); }, 45);
+    if (mouvementCalme() || de === centimes) { ecrire(centimes); return; }
+    let k = 0; const pas = 8; el._compte = setInterval(() => { k++; ecrire(k >= pas ? centimes : Math.round((de + (centimes - de) * k / pas) / 100) * 100); if (k >= pas) clearInterval(el._compte); }, 45);
   }
 
   function creerLigne(p) {
@@ -142,13 +146,13 @@ function demarrer(catalogue) {
     li.dataset.id = p.id;
     li.innerHTML = `
       <img class="panier-ligne__img" src="${p.fruit}" alt="" width="64" height="64" decoding="async">
-      <div class="panier-ligne__infos"><h3 class="panier-ligne__nom">${p.nom}</h3><span class="panier-ligne__prix-unit nombre">${p.prixCentimes === null ? 'prix en message' : `${prixCourt(p.prixCentimes)} la pièce`}</span></div>
+      <div class="panier-ligne__infos"><h3 class="panier-ligne__nom">${p.nom}</h3><span class="panier-ligne__prix-unit nombre">${lotDe(p.id) > 1 ? `Par ${lotDe(p.id)}${p.prixCentimes === null ? '' : ' · '}` : ''}${p.prixCentimes === null ? (lotDe(p.id) > 1 ? '' : 'Nouveauté') : `${prixCourt(p.prixCentimes)} la pièce`}</span></div>
       <span class="panier-ligne__total nombre"></span>
       <div class="panier-ligne__actions">
         <div class="stepper stepper--compact" role="group" aria-label="Quantité : ${p.nom}">
           <button type="button" class="stepper__btn" data-action="panier-minus" data-id="${p.id}">${ico('moins', 20)}</button>
           <span class="stepper__valeur nombre"></span>
-          <button type="button" class="stepper__btn" data-action="panier-plus" data-id="${p.id}" aria-label="${p.nom} : une pièce de plus">${ico('plus', 20)}</button>
+          <button type="button" class="stepper__btn" data-action="panier-plus" data-id="${p.id}" aria-label="${p.nom} : ${lotDe(p.id) > 1 ? `${lotDe(p.id)} de plus` : 'une pièce de plus'}">${ico('plus', 20)}</button>
         </div>
         <button type="button" class="panier-ligne__supprimer" data-action="panier-suppr" data-id="${p.id}" aria-label="Retirer ${p.nom}">${ico('poubelle', 20)}</button>
       </div>`;
@@ -170,9 +174,9 @@ function demarrer(catalogue) {
       if (li === curseur) curseur = curseur.nextElementSibling;
       else liste.insertBefore(li, curseur);
       li.querySelector('.stepper__valeur').textContent = item.qty;
-      li.querySelector('.panier-ligne__total').textContent = p.prixCentimes === null ? 'en message' : prixCourt(item.qty * p.prixCentimes);
-      li.querySelector('[data-action="panier-minus"]').setAttribute('aria-label', item.qty === 1 ? `${p.nom} : retirer` : `${p.nom} : une pièce de moins`);
-      li.querySelector('[data-action="panier-plus"]').setAttribute('aria-disabled', item.qty >= QTE_MAX ? 'true' : 'false');
+      li.querySelector('.panier-ligne__total').textContent = p.prixCentimes === null ? 'prix en message' : prixCourt(item.qty * p.prixCentimes);
+      li.querySelector('[data-action="panier-minus"]').setAttribute('aria-label', item.qty <= lotDe(p.id) ? `${p.nom} : retirer` : `${p.nom} : ${lotDe(p.id) > 1 ? `${lotDe(p.id)} de moins` : 'une pièce de moins'}`);
+      li.querySelector('[data-action="panier-plus"]').setAttribute('aria-disabled', item.qty >= plafond(p.id) ? 'true' : 'false');
     }
   }
 
@@ -180,12 +184,12 @@ function demarrer(catalogue) {
   function ajouter(id, n, depuis) {
     const p = parId.get(id);
     if (!p) return false;
-    const avant = qte(id);
-    if (avant >= QTE_MAX) {
-      annoncer(`${QTE_MAX} pièces au maximum par parfum par commande : précisez davantage dans votre message.`);
+    const avant = qte(id), max = plafond(id);
+    if (avant >= max) {
+      annoncer(`${max} pièces au maximum par parfum par commande : précisez davantage dans votre message.`);
       return false;
     }
-    const apres = Math.min(QTE_MAX, avant + n);
+    const apres = Math.min(max, avant + n * lotDe(id)); // n = nombre de gestes : un geste sur les barres en pose 6
     const item = panier.find(i => i.id === id);
     if (item) item.qty = apres; else panier.push({ id, qty: apres });
     rafraichir(true);
@@ -197,8 +201,9 @@ function demarrer(catalogue) {
   function changerQte(id, delta) {
     const item = panier.find(i => i.id === id);
     if (!item) return;
+    delta *= lotDe(id);
     if (item.qty + delta < 1) { retirer(id, 'panier-minus'); return; }
-    item.qty = Math.min(QTE_MAX, item.qty + delta);
+    item.qty = Math.min(plafond(id), item.qty + delta);
     rafraichir();
     annoncer(`${parId.get(id).nom} : ${item.qty}. Total ${totalTexte(totaux())}.`);
   }
@@ -227,7 +232,7 @@ function demarrer(catalogue) {
     const { item, idx } = dernierRetrait;
     dernierRetrait = null;
     const existant = panier.find(i => i.id === item.id);
-    if (existant) existant.qty = Math.min(QTE_MAX, existant.qty + item.qty);
+    if (existant) existant.qty = Math.min(plafond(item.id), existant.qty + item.qty);
     else panier.splice(Math.min(idx, panier.length), 0, item);
     $('#annulation-retrait').hidden = true;
     rafraichir();
@@ -279,10 +284,11 @@ function demarrer(catalogue) {
   let ficheParfum = null;
   let ficheQte = 1;
   function majFiche() {
-    $('#modal-qty-val').textContent = ficheQte;
-    $('#modal-total-btn').textContent = ficheParfum.prixCentimes === null ? 'prix en message' : prixCourt(ficheQte * ficheParfum.prixCentimes);
+    const lot = lotDe(ficheParfum.id);
+    $('#modal-qty-val').textContent = ficheQte * lot;
+    $('#modal-total-btn').textContent = ficheParfum.prixCentimes === null ? 'prix en message' : prixCourt(ficheQte * lot * ficheParfum.prixCentimes);
     $('#modal-qty-minus').setAttribute('aria-disabled', ficheQte <= 1 ? 'true' : 'false');
-    $('#modal-qty-plus').setAttribute('aria-disabled', ficheQte >= QTE_MAX - qte(ficheParfum.id) ? 'true' : 'false');
+    $('#modal-qty-plus').setAttribute('aria-disabled', (ficheQte + 1) * lotDe(ficheParfum.id) > plafond(ficheParfum.id) - qte(ficheParfum.id) ? 'true' : 'false');
   }
   function ouvrirFiche(id, declencheur) {
     const p = parId.get(id);
@@ -296,7 +302,7 @@ function demarrer(catalogue) {
     img.src = p.photoGrand;
     img.alt = p.photoAlt;
     fiche.dataset.detoure = p.detoure ? 'oui' : 'non'; fiche.style.setProperty('--fond', p.couleur);
-    $('#modal-cat').textContent = p.etiquette || (p.categorie === 'fruite' ? 'Fruité' : 'Gourmand');
+    $('#modal-cat').textContent = `${p.etiquette || (p.categorie === 'fruite' ? 'Fruité' : 'Gourmand')}${lotDe(id) > 1 ? ` · vendues par ${lotDe(id)}` : ''}`;
     $('#modal-noix').hidden = !p.noix;
     majFiche();
     ouvrirFeuille(fiche, { declencheur, focus: $('#modal-fiche-fermer') });
@@ -309,13 +315,13 @@ function demarrer(catalogue) {
     if (ficheQte <= 1) return;
     ficheQte--;
     majFiche();
-    annoncer(`Quantité : ${ficheQte}`);
+    annoncer(`Quantité : ${ficheQte * lotDe(ficheParfum.id)}`);
   });
   $('#modal-qty-plus').addEventListener('click', () => {
-    if (ficheQte >= QTE_MAX - qte(ficheParfum.id)) { annoncer(`${QTE_MAX} pièces au maximum par parfum par commande.`); return; }
+    if ((ficheQte + 1) * lotDe(ficheParfum.id) > plafond(ficheParfum.id) - qte(ficheParfum.id)) { annoncer(`${QTE_MAX} pièces au maximum par parfum par commande.`); return; }
     ficheQte++;
     majFiche();
-    annoncer(`Quantité : ${ficheQte}`);
+    annoncer(`Quantité : ${ficheQte * lotDe(ficheParfum.id)}`);
   });
   $('#modal-ajouter-btn').addEventListener('click', () => {
     if (!ficheParfum) return;
@@ -365,7 +371,7 @@ function demarrer(catalogue) {
     if (!n) { zone.value = ''; return; }
     const lignesTexte = panier.map(i => {
       const p = parId.get(i.id);
-      if (p.prixCentimes === null) return `• ${i.qty}× ${p.nom} (prix à me confirmer)`;
+      if (p.prixCentimes === null) return `• ${i.qty}× ${p.nom}${lotDe(p.id) > 1 ? `, par ${lotDe(p.id)}` : ''} (prix à me confirmer)`;
       return `• ${i.qty}× ${p.nom} (${p.prix} €) = ${((i.qty * p.prixCentimes) / 100).toFixed(2).replace('.', ',')} €`;
     }).join('\n');
     const [nom, creneau, remarque] = champs.map(c => c.value.trim());
@@ -502,12 +508,12 @@ function demarrer(catalogue) {
     if (e.key !== CLE_PANIER) return;
     let valeur = [];
     try { valeur = e.newValue ? JSON.parse(e.newValue) : []; } catch { valeur = []; }
-    panier = normaliserPanier(valeur, ids).lignes;
+    panier = normaliserPanier(valeur, ids, lots).lignes;
     rafraichir();
   });
   addEventListener('pageshow', e => {
     if (!e.persisted) return;
-    panier = normaliserPanier(lirePanierStocke().valeur, ids).lignes;
+    panier = normaliserPanier(lirePanierStocke().valeur, ids, lots).lignes;
     rafraichir();
   });
 

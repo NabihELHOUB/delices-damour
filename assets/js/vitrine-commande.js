@@ -13,6 +13,7 @@ const fin = (a) => a.finished.catch(() => {});
 export function creerBoites(parId) {
   const rangees = []; // une entrée par pièce, dans l’ordre où elles sont posées
   let vues = 0, tour = 0, occupe = false; const file = [];
+  const estLot = (id) => (parId.get(id).lot || 1) === PAR_BOITE; // les barres : 6 d’un coup, dans leur propre boîte
   const creer = (hote) => {
     if (!hote) return null;
     hote.classList.add('boite'); hote.setAttribute('aria-hidden', 'true');
@@ -39,7 +40,12 @@ export function creerBoites(parId) {
     const voulu = new Map(panier.map((l) => [l.id, l.qty])), neuves = [], compte = new Map(); let retire = false;
     for (const id of rangees) compte.set(id, (compte.get(id) || 0) + 1);
     for (let i = rangees.length - 1; i >= 0; i--) { const id = rangees[i], c = compte.get(id); if (c > (voulu.get(id) || 0)) { rangees.splice(i, 1); compte.set(id, c - 1); retire = true; } }
-    for (const [id, q] of voulu) for (let c = compte.get(id) || 0; c < q; c++) neuves.push(rangees.push(id) - 1);
+    for (const [id, q] of voulu) {
+      if (estLot(id) && (compte.get(id) || 0) < q && occupe) net(); // un lot s’insère devant la boîte en cours : on finit d’abord les gestes
+      for (let c = compte.get(id) || 0; c < q; c++) if (!estLot(id)) neuves.push(rangees.push(id) - 1);
+      else { const i = Math.floor(rangees.length / PAR_BOITE) * PAR_BOITE; rangees.splice(i, 0, ...Array(PAR_BOITE).fill(id)); for (let k = 0; k < PAR_BOITE; k++) neuves.push(i + k); c += PAR_BOITE - 1; }
+    }
+    if (retire) { const libres = rangees.filter((id) => !estLot(id)), plein = Math.floor(libres.length / PAR_BOITE) * PAR_BOITE; rangees.splice(0, rangees.length, ...libres.slice(0, plein), ...rangees.filter(estLot), ...libres.slice(plein)); }
     if (retire || !anime || mouvementCalme()) net();
     return neuves;
   }
@@ -110,10 +116,25 @@ export function creerBoites(parId) {
     await pause(vite ? 380 : 640);
   }
 
+  /* Un lot de 6 : la boîte commencée s’écarte, une vide arrive, la main pose la première, les autres suivent en rang ; elle part fermée, l’autre revient. */
+  async function poserLot(j) {
+    const moi = tour, garde = vues % PAR_BOITE; if (!visible(grande.hote)) { vues += PAR_BOITE; rendre(); return; }
+    const h = grande.hote;
+    if (garde) await fin(h.animate([{ transform: 'none' }, { transform: 'translateX(-120%) rotate(-7deg)' }], { duration: 240, easing: 'ease-in' }));
+    if (moi !== tour) return; for (const im of grande.pieces) poserImage(im, null); texte.textContent = `${PAR_BOITE} d’un coup : une boîte rien que pour elles.`;
+    if (garde) h.animate([{ transform: 'translateY(-130%) rotate(5deg)' }, { transform: 'translateY(0) scale(1.03,.95)', offset: .75 }, { transform: 'none' }], { duration: 340, easing: 'ease-in' });
+    if (!await porter({ ...j, place: 0 }, true).catch(() => true) || moi !== tour) return;
+    poserImage(grande.pieces[0], j.id);
+    for (let k = 1; k < PAR_BOITE; k++) { const im = grande.pieces[k]; poserImage(im, j.id); im.animate([{ transform: 'translate(-50%,-190%) rotate(-14deg) scale(1.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.14,.86)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-50%)' }], { duration: 300, easing: 'ease-in' }); await pause(95); if (moi !== tour) return; }
+    await pause(260); if (moi !== tour) return;
+    vues += PAR_BOITE; await changerDeBoite(false).catch(() => {}); if (moi === tour) rendre();
+  }
+
   async function suite() {
     if (occupe) return; occupe = true;
     while (file.length) {
       const j = file.shift(), vite = file.length > 0; j.depuis?.main && (j.depuis.main.pris = true);
+      if (j.lot) { await poserLot(j); continue; }
       const moi = tour, ok = await porter(j, vite).catch(() => true); if (moi !== tour || !ok) continue;
       vues++; if (vues % PAR_BOITE === 0) { poserImage(grande.pieces[PAR_BOITE - 1], j.id); if (visible(grande.hote)) await changerDeBoite(file.length > 0).catch(() => {}); if (moi === tour) rendre(); } else rendre();
     }
@@ -122,7 +143,9 @@ export function creerBoites(parId) {
   /* Appelé juste après maj() pour les ajouts faits par le visiteur. */
   function poser(id, places, depuis) {
     if (mouvementCalme()) { net(); depuis?.main?.m.remove(); return; }
-    places.forEach((place, i) => file.push({ id, place, depuis: i ? null : depuis })); suite();
+    if (estLot(id)) for (let i = 0; i < places.length; i += PAR_BOITE) file.push({ id, lot: true, depuis: i ? null : depuis });
+    else places.forEach((place, i) => file.push({ id, place, depuis: i ? null : depuis }));
+    suite();
   }
 
   /* Glisser à la souris : la main tient la pièce, on lâche sur la boîte. */

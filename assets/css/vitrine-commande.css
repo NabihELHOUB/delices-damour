@@ -12,7 +12,7 @@ html:has(.page-commander) { overflow-x: clip; }
 .etal { position: relative; }
 .catalogue-section { container-type: inline-size; position: relative; }
 .catalogue-grille {
-  --rang: 39cqw; --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--rang); gap: 0; margin: 0; padding: 0 7.5cqw 18px;
+  --rang: 42cqw; --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--rang); gap: 0; margin: 0; padding: 0 7.5cqw 24px;
   background: url(../img/etal/rang-m.webp) 0 0 / 100% calc(var(--rang) * 3) repeat-y;
 }
 .produit-carte, .produit-carte:hover { position: relative; display: block; min-width: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
@@ -26,8 +26,8 @@ html:has(.page-commander) { overflow-x: clip; }
 .produit-carte__qte { top: auto; right: auto; left: 0; bottom: 5%; min-width: 30px; height: 30px; padding: 0 7px; font-size: .92rem; }
 .produit-carte__contenu { position: absolute; left: 1%; right: 1%; top: 80%; display: block; min-height: 0; padding: 4px 3px 5px; border-radius: 5px; background: #FFFAEF; box-shadow: 0 3px 6px -1px rgb(60 20 0 / .45), inset 0 0 0 1px rgb(160 110 50 / .25); text-align: center; pointer-events: none; }
 .produit-carte__nom { font-size: clamp(.86rem, 3.9cqw, 1.05rem); line-height: 1; white-space: nowrap; }
-.produit-carte__prix { display: block; margin-top: 2px; font: 900 .92rem/1 var(--font-texte); color: var(--titre-rouge); } .produit-carte__prix--message { font-size: .74rem; line-height: 1.25; color: var(--texte-doux); }
-.produit-carte__neuf { position: absolute; left: 50%; bottom: calc(100% - 3px); translate: -50% 0; rotate: -3deg; padding: 2px 8px 3px; border-radius: 99px; background: var(--marque-vert); color: var(--marque-brun); font: 900 .72rem/1.1 var(--font-texte); white-space: nowrap; }
+.produit-carte__prix { display: block; margin-top: 1px; font: 700 1.55rem/.95 var(--font-titre); font-stretch: 75%; color: var(--titre-rouge); } .produit-carte__prix--message { font: 800 .875rem/1.25 var(--font-texte); letter-spacing: -.02em; color: var(--marque-brun); }
+.produit-carte__neuf { position: absolute; left: 50%; bottom: calc(100% - 3px); translate: -50% 0; rotate: -3deg; padding: 2px 8px 3px; border-radius: 99px; background: var(--marque-vert); color: var(--marque-brun); font: 900 .82rem/1.1 var(--font-texte); white-space: nowrap; } .produit-carte__neuf--lot { background: var(--action-gourmand); color: #fff; font-size: 1rem; }
 .produit-carte__info { position: absolute; z-index: 2; right: -4%; top: 0; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--marque-brun); }
 .produit-carte__info .ico { width: 26px; height: 26px; padding: 3px; border-radius: 50%; background: rgb(255 250 240 / .92); }
 
@@ -83,7 +83,7 @@ html.clavier-ouvert .ma-boite { display: none; }
 
 @media (max-height: 700px) and (max-width: 639px) { .ma-boite__scene { width: 46vw; } .caisse { width: 21vw; } .ma-boite__pied { margin-top: 7px; } .ma-boite .btn { min-height: 50px; } }
 @media (min-width: 560px) and (max-width: 999px) { .catalogue-grille { --cols: 4; --rang: 31cqw; } .commander-intro .titre-page { font-size: 3.4rem; } }
-@media (max-height: 520px) and (max-width: 999px) { .ma-boite { position: relative; margin-top: 20px; } .page-commander .page { padding-bottom: 20px; } }
+@media (max-height: 520px) and (max-width: 999px) { .store { height: 92px; margin-inline: 0; } .store__toile { position: absolute; bottom: 0; } .commander-intro { padding: 4px 14px 2px; } .commander-intro .titre-page { font-size: 2.2rem; } .commander-intro__geste { margin: 0; } .filtres { padding-bottom: 8px; } .ma-boite { position: relative; margin-top: 20px; } .page-commander .page { padding-bottom: 20px; } }
 @media (min-width: 1000px) {
   .monde { background-image: url(../img/monde/verger-d.webp); }
   .page-commander .page { padding-bottom: 60px; }
@@ -91,7 +91,7 @@ html.clavier-ouvert .ma-boite { display: none; }
   .etal { display: grid; grid-template-columns: minmax(0, 1fr) min(33vw, 520px, (100vh - 28px) * .667); gap: 0 clamp(14px, 1.6vw, 28px); align-items: start; max-width: 1560px; margin: 0 auto; padding: 14px clamp(16px, 2.4vw, 44px) 0; }
   .commander-intro { padding: 0 0 4px; } .commander-intro .titre-page { font-size: clamp(2.6rem, 4.3vw, 4.4rem); } .commander-intro__geste { font-size: 1.15rem; }
   .catalogue-grille { --cols: 5; --rang: 21.5cqw; padding-inline: 5.5cqw; background-image: url(../img/etal/rang-d.webp); background-size: 100% calc(var(--rang) * 2); border-radius: 10px; }
-  .produit-carte__media { inset: 0 5% 20%; } .produit-carte__contenu { left: 5%; right: 5%; top: 81.5%; padding: 5px 4px 6px; } .produit-carte__img { width: 74%; margin-left: -37%; } .produit-carte__nom { font-size: clamp(.86rem, 1.2vw, 1.25rem); } .produit-carte__prix { font-size: 1.08rem; } .produit-carte__prix--message { font-size: .84rem; } .produit-carte__plus { width: 38px; height: 38px; } .produit-carte__neuf { font-size: .82rem; }
+  .produit-carte__media { inset: 0 5% 20%; } .produit-carte__contenu { left: 5%; right: 5%; top: 79.5%; padding: 5px 4px 6px; } .produit-carte__img { width: 74%; margin-left: -37%; } .produit-carte__nom { font-size: clamp(.86rem, 1.2vw, 1.25rem); } .produit-carte__prix { font-size: 1.75rem; } .produit-carte__prix--message { font-size: .95rem; } .produit-carte__plus { width: 38px; height: 38px; } .produit-carte__neuf { font-size: .82rem; }
   .ma-boite { position: sticky; top: 14px; bottom: auto; z-index: 5; aspect-ratio: 2 / 3; display: grid; grid-template-rows: 74.5% auto auto; align-content: start; padding: 0 7%; border: 0; border-radius: 14px; background: #EAD9BB url(../img/etal/comptoir-d.webp) 50% 50% / cover; box-shadow: 0 22px 34px -12px rgb(60 25 5 / .55); }
   .ma-boite__plan { position: relative; display: block; } .ma-boite__scene { position: absolute; left: 0; width: 100%; top: 38.5%; } .caisse { position: absolute; left: 33%; width: 37%; top: 2%; margin: 0; } .caisse__ecran strong { font-size: clamp(1.1rem, 1.75vw, 1.7rem); }
   .boites-pretes { height: 50px; margin: 0 0 6px; } .boites-pretes img { height: 47px; } .ma-boite__pied { margin: 0; } .ma-boite__texte { width: fit-content; margin: 0 auto 8px; padding: 3px 14px 4px; border-radius: 99px; background: rgb(255 250 240 / .92); font-size: 1.05rem; } .ma-boite .btn { min-height: 62px; font-size: 1.35rem; }

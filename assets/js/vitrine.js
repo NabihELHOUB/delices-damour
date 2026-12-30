@@ -7,8 +7,8 @@ const html = document.documentElement;
 const { parfums } = JSON.parse($('#donnees').textContent);
 const par = new Map(parfums.map((p) => [p.id, p]));
 const ids = new Set(par.keys());
+const lots = new Map(parfums.map((p) => [p.id, p.lot || 1]));
 const prix = (p) => (p.prix ? `${p.prix} €` : 'prix en message');
-const IMPACTS = { fraise: [54, 50], citron: [52, 48], mangue: [40, 62], cacahuete: [66, 48] };
 suivrePreferenceMouvement();
 
 /* Un module en panne n’empêche pas les autres de démarrer. */
@@ -16,7 +16,7 @@ const module = (nom, f) => { try { f(); } catch (e) { console.error(`[Délices d
 
 /* ---------- Boîte déjà commencée : on la rappelle, on ne la change pas ici ---------- */
 function relire() {
-  const n = normaliserPanier(lirePanierStocke().valeur, ids).lignes.reduce((t, l) => t + l.qty, 0);
+  const n = normaliserPanier(lirePanierStocke().valeur, ids, lots).lignes.reduce((t, l) => t + l.qty, 0);
   for (const x of $$('[data-nb-total]')) { x.hidden = !n; x.textContent = n; }
   for (const x of $$('[data-boite-lien]')) x.textContent = n ? 'Continuer ma boîte' : 'Composer ma boîte';
 }
@@ -72,38 +72,35 @@ module('étal', () => {
 
 /* ---------- Le présentoir : un trompe-l’œil à la fois, il se pose, on le touche, il s’ouvre ---------- */
 module('présentoir', () => {
-  const h = $('[data-manege]'), m = (n) => $(`[data-m-${n}]`, h), btn = m('fruit'), ferme = m('ferme'), ouvert = m('ouvert'), eclats = m('eclats'), mot = m('mot'), rang = m('rang'), minis = $$('[data-choix]', rang);
+  const h = $('[data-manege]'), m = (n) => $(`[data-m-${n}]`, h), btn = m('fruit'), ferme = m('ferme'), croc = m('croc'), ouvert = m('ouvert'), eclats = m('eclats'), mot = m('mot'), rang = m('rang'), minis = $$('[data-choix]', rang);
   let i = 0, tour = 0, minuterie = 0, visible = false, anims = [];
   const src = (id, e) => `assets/img/fruits/${id}-${e}.webp`;
   const anime = (el, k, o) => { const a = el.animate(k, { fill: 'backwards', ...o }); anims.push(a); return a; };
   const stop = () => { anims.forEach((a) => a.cancel()); anims = []; eclats.replaceChildren(); };
-  const etat = (e) => { h.dataset.etat = e; btn.setAttribute('aria-label', `${e === 'ouvert' ? 'Refermer' : 'Casser la coque'} : ${parfums[i].nom}`); };
-  /* Éclats : rayons irréguliers autour du point d’impact, découpés dans la vraie photo de la coque, tranche crème dessous. */
-  function polygones([cx, cy]) {
-    const n = 7, r = (a, b) => a + Math.random() * (b - a), int = [], ext = [];
-    for (let k = 0; k < n; k++) { const a = (k + r(-.25, .25)) / n * 2 * Math.PI; int.push([cx + Math.cos(a) * r(8, 13), cy + Math.sin(a) * r(8, 13), a]); ext.push([cx + Math.cos(a) * r(21, 30), cy + Math.sin(a) * r(21, 30)]); }
-    const out = [];
-    for (let k = 0; k < n; k++) { const s = (k + 1) % n; out.push([[cx, cy], int[k], int[s]], [int[k], ext[k], ext[s], int[s]]); }
-    return out;
+  const etat = (e) => { h.dataset.etat = e; btn.setAttribute('aria-label', `${e === 'ouvert' ? 'Remettre entier' : 'Croquer dedans'} : ${parfums[i].nom}`); };
+  /* Un croc, pas du verre : la pièce s’écrase un peu sous la dent, la fine coque de chocolat craquelle, des miettes tombent, puis une deuxième bouchée ouvre le cœur.
+     Trois vraies photos superposées (entière, première bouchée, grande bouchée). Les miettes sont découpées dans la photo de la coque et de la mousse. */
+  function miettes(n, x, y) {
+    const L = btn.offsetWidth;
+    for (let k = 0; k < n; k++) {
+      const e = document.createElement('span'), t = L * (.012 + Math.random() ** 2 * .024), mousse = k % 3 !== 0, r = () => 35 + Math.random() * 40;
+      e.className = 'miette'; e.style.cssText = `left:${x + (Math.random() - .5) * 34}%;top:${y + (Math.random() - .5) * 6}%;width:${t}px;height:${t * (.6 + Math.random() * .5)}px;border-radius:${r()}% ${r()}% ${r()}% ${r()}%;background:url(${mousse ? ouvert.src : ferme.src}) ${mousse ? '50% 34%' : `${40 + Math.random() * 20}% ${45 + Math.random() * 20}%`} / ${L}px`;
+      eclats.append(e); const dx = (Math.random() - .35) * L * .3, bas = L * (.45 + Math.random() * .22), h = L * (.02 + Math.random() * .07), rot = (Math.random() - .5) * 260;
+      anime(e, [{ transform: 'none', easing: 'cubic-bezier(.2,.7,.5,1)' }, { transform: `translate(${dx * .35}px,${-h}px) rotate(${rot * .3}deg)`, offset: .22, easing: 'cubic-bezier(.5,0,.9,.7)' }, { transform: `translate(${dx}px,${bas}px) rotate(${rot}deg)`, opacity: 1, offset: .86 }, { transform: `translate(${dx * 1.04}px,${bas}px) rotate(${rot}deg)`, opacity: 0 }], { duration: 620 + Math.random() * 380, fill: 'both' }).finished.then(() => e.remove(), () => {});
+    }
   }
-  function casser() {
-    clearTimeout(minuterie); stop(); const p = parfums[i], impact = IMPACTS[p.id] || [52, 54]; etat('ouvert'); if (mouvementCalme()) return;
-    const [cx, cy] = impact, H = btn.offsetHeight, fr = document.createDocumentFragment();
-    const liste = polygones(impact).map((poly) => {
-      const e = document.createElement('span'), clip = `polygon(${poly.map(([x, y]) => `${x.toFixed(1)}% ${y.toFixed(1)}%`).join(',')})`, mx = poly.reduce((s, q) => s + q[0], 0) / poly.length, my = poly.reduce((s, q) => s + q[1], 0) / poly.length;
-      e.className = 'eclat'; e.style.transformOrigin = `${mx}% ${my}%`; e.innerHTML = `<i style="clip-path:${clip}"></i><img src="${ferme.src}" alt="" style="clip-path:${clip}">`; fr.append(e); return { e, dx: (mx - cx) / 100, dy: (my - cy) / 100 };
-    });
-    eclats.append(fr);
-    liste.forEach(({ e, dx, dy }) => {
-      const v = 2.2 + Math.random() * 2.2, x = dx * H * v, y = dy * H * v, rot = (Math.random() - .5) * 420;
-      anime(e, [{ transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' }, { transform: `translate(${x * .75}px, ${y * .75 - H * .2}px) rotate(${rot * .5}deg)`, opacity: 1, offset: .38, easing: 'cubic-bezier(.5,0,.9,.6)' }, { transform: `translate(${x * 1.2}px, ${y + H * .9}px) rotate(${rot}deg)`, opacity: 0 }], { duration: 950 + Math.random() * 250, fill: 'both' }).finished.then(() => e.remove(), () => {});
-    });
-    anime(btn, [{ scale: '1' }, { scale: '.94 .9', offset: .14 }, { scale: '1.07', offset: .42 }, { scale: '1' }], { duration: 560, easing: 'ease-out' });
+  const mordre = (force) => anime(btn, [{ transform: 'none' }, { transform: `translate(${-1.6 * force}%,${1.2 * force}%) rotate(${-2.4 * force}deg) scale(${1 + .018 * force},${1 - .035 * force})`, offset: .22, easing: 'cubic-bezier(.3,0,.3,1)' }, { transform: `translate(${1.1 * force}%,0) rotate(${1.5 * force}deg) scale(.995,1.012)`, offset: .55 }, { transform: 'none' }], { duration: 430, easing: 'ease-out' });
+  const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function croquer() {
+    clearTimeout(minuterie); stop(); const p = parfums[i], moi = tour; if (mouvementCalme()) { etat('ouvert'); return; }
+    await Promise.all([croc.decode(), ouvert.decode()]).catch(() => {}); if (moi !== tour) return;
+    if (p.croc) { etat('croc'); mordre(1); miettes(7, 50, 64); await attendre(620); if (moi !== tour || h.dataset.etat !== 'croc') return; }
+    etat('ouvert'); mordre(1.7); miettes(12, 50, 74);
   }
-  const prevoir = (ms) => { clearTimeout(minuterie); if (visible && !mouvementCalme() && !document.hidden && h.dataset.etat === 'ferme') minuterie = setTimeout(casser, ms); };
+  const prevoir = (ms) => { clearTimeout(minuterie); if (visible && !mouvementCalme() && !document.hidden && h.dataset.etat === 'ferme') minuterie = setTimeout(croquer, ms); };
   function ecrire(p) {
     m('nom').textContent = p.nom; m('prix').textContent = prix(p); m('prix').toggleAttribute('data-message', !p.prix); m('compo').textContent = p.composition; m('noix').hidden = !p.noix;
-    m('neuf').hidden = !p.neuf; m('neuf').textContent = p.neuf || ''; m('lien').href = `commander.html?avec=${p.id}`; m('recette').dataset.fiche = p.id; m('recette').textContent = p.humaine || p.dedans.length ? 'Voir l’intérieur' : 'En savoir plus';
+    m('neuf').hidden = !p.neuf; m('neuf').textContent = p.lot > 1 ? `Vendues par ${p.lot}` : p.neuf || ''; m('lien').href = `commander.html?avec=${p.id}`; m('lien').textContent = p.lot > 1 ? `En mettre ${p.lot} dans ma boîte` : 'Le mettre dans ma boîte'; m('recette').dataset.fiche = p.id; m('recette').textContent = p.humaine || p.dedans.length ? 'Voir l’intérieur' : 'En savoir plus';
     mot.innerHTML = lettres(p.mot, 1); mot.style.setProperty('--n', p.mot.length + .4); h.style.setProperty('--fond', p.fond); h.style.setProperty('--encre', p.encre);
     minis.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
     const b = minis[i]; rang.scrollTo({ left: b.offsetLeft - (rang.clientWidth - b.offsetWidth) / 2, behavior: mouvementCalme() ? 'auto' : 'smooth' });
@@ -113,14 +110,14 @@ module('présentoir', () => {
     const calme = mouvementCalme(), neuf = new Image(); neuf.src = src(p.id, 'ferme'); stop();
     const part = calme ? null : anime(btn, [{ transform: 'none' }, { transform: `translateX(${-sens * innerWidth * .8}px) rotate(${-sens * 70}deg)` }], { duration: 260, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' }).finished.catch(() => {});
     i = n; ecrire(p); await Promise.all([part, neuf.decode().catch(() => {})]); if (moi !== tour) return; stop();
-    ferme.src = neuf.src; ouvert.src = src(p.id, 'ouvert'); etat('ferme'); new Image().src = src(parfums[(n + sens + parfums.length) % parfums.length].id, 'ferme');
+    ferme.src = neuf.src; ouvert.src = src(p.id, p.croc ? 'croc2' : 'ouvert'); croc.src = src(p.id, p.croc ? 'croc1' : 'ferme'); etat('ferme'); new Image().src = src(parfums[(n + sens + parfums.length) % parfums.length].id, 'ferme');
     if (!calme) {
       anime(btn, [{ transform: `translate(${sens * innerWidth * .55}px, -46%) rotate(${sens * 60}deg)`, easing: 'cubic-bezier(.4,0,.8,.7)' }, { transform: 'none', offset: .5 }, { transform: 'translateY(0) scale(1.08,.9)', offset: .62 }, { transform: 'translateY(-4%) scale(.98,1.03)', offset: .8 }, { transform: 'none' }], { duration: 620 });
       $$('.l', mot).forEach((l, x) => anime(l, [{ opacity: 0, transform: 'translateY(.5em) scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: x * 24, easing: 'cubic-bezier(.34,1.56,.64,1)' }));
     }
-    annoncer(`${p.nom}, ${prix(p)}`); prevoir(1250);
+    annoncer(`${p.nom}, ${prix(p)}${p.lot > 1 ? `, par ${p.lot}` : ''}`); prevoir(1250);
   }
-  btn.addEventListener('click', () => { if (glisse) return; clearTimeout(minuterie); if (h.dataset.etat === 'ouvert') { stop(); etat('ferme'); } else casser(); });
+  btn.addEventListener('click', () => { if (glisse) return; clearTimeout(minuterie); if (h.dataset.etat === 'ouvert') { stop(); etat('ferme'); } else if (h.dataset.etat === 'ferme') croquer(); });
   $$('[data-m-aller]', h).forEach((b) => b.addEventListener('click', () => aller(i + Number(b.dataset.mAller), Number(b.dataset.mAller))));
   minis.forEach((b) => b.addEventListener('click', () => aller(Number(b.dataset.choix))));
   const plan = $('.manege__plan', h); let x0 = null, glisse = false;
@@ -160,10 +157,10 @@ module('fiche', () => {
     const p = parfums[k], piece = $('img', f('piece')), moi = ++jeton;
     f('nom').textContent = p.nom; f('prix').textContent = prix(p); f('prix').toggleAttribute('data-message', !p.prix); f('compo').textContent = p.composition; f('noix').hidden = !p.noix;
     f('dedans').innerHTML = p.dedans.map(([s, t]) => `<li><img src="${s}" width="320" height="320" alt="" decoding="async"><span>${t}</span></li>`).join('');
-    const ph = f('photo'), v = p.humaine || { w: 620, h: 620, src: `assets/img/fruits/${p.id}-ouvert.webp`, alt: `${p.nom} trompe-l’œil ouvert.` }; ph.width = v.w; ph.height = v.h; ph.src = v.src; ph.alt = v.alt; f('defile').scrollTop = 0; f('lien').href = `commander.html?avec=${p.id}`;
+    const ph = f('photo'), v = p.humaine || { w: 620, h: 620, src: `assets/img/fruits/${p.id}-croc2.webp`, alt: `${p.nom} trompe-l’œil ouvert.` }; ph.width = v.w; ph.height = v.h; ph.src = v.src; ph.alt = v.alt; f('defile').scrollTop = 0; f('lien').href = `commander.html?avec=${p.id}`;
     const poser = () => { d.style.setProperty('--fond', p.fond); d.style.setProperty('--encre', p.encre); };
     f('mot').innerHTML = lettres(p.mot, 1); f('mot').style.setProperty('--n', p.mot.length + .4);
-    piece.src = `assets/img/fruits/${p.id}-${p.humaine ? 'ouvert' : 'ferme'}.webp`; piece.alt = p.alt;
+    piece.src = `assets/img/fruits/${p.id}-${p.humaine ? 'croc2' : 'ferme'}.webp`; piece.alt = p.alt;
     for (const el of [maree, f('piece'), f('mot')]) el.getAnimations().forEach((a) => a.cancel());
     if (!sens || mouvementCalme()) { maree.style.visibility = 'hidden'; poser(); return; }
     d.style.setProperty('--encre', p.encre); maree.style.background = p.fond; maree.style.visibility = 'visible';
@@ -180,4 +177,6 @@ module('fiche', () => {
   d.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') aller(1); else if (e.key === 'ArrowLeft') aller(-1); });
   let x0 = null; scene.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); scene.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 45) aller(e.clientX < x0 ? 1 : -1); x0 = null; }); scene.style.touchAction = 'pan-y';
 });
+/* Une offre terminée disparaît toute seule, même si la page n’a pas été refaite. */
+module('actualités', () => { const j = new Date().toLocaleDateString('sv-SE'); $$('[data-fin]').forEach((x) => { if (x.dataset.fin < j) x.remove(); }); });
 html.dataset.pret = '';

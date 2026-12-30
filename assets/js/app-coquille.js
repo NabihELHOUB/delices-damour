@@ -31,7 +31,9 @@ export function suivrePreferenceMouvement() {
 
 /* ---------- Panier : seuls les identifiants connus et des quantités entières bornées sont acceptés.
    Un prix éventuellement stocké est ignoré : le prix vient toujours du catalogue. ---------- */
-export function normaliserPanier(brut, idsConnus) {
+/* lots : Map id → nombre vendu d’un coup (les barres : 6). Une quantité hors lot est arrondie au lot du dessus. */
+export const maxDe = (lot = 1) => Math.floor(QTE_MAX / lot) * lot;
+export function normaliserPanier(brut, idsConnus, lots) {
   const rapport = { ignores: 0, bornes: 0 };
   if (!Array.isArray(brut)) return { lignes: [], rapport: { ...rapport, ignores: brut == null ? 0 : 1 } };
   const vus = new Map();
@@ -43,7 +45,7 @@ export function normaliserPanier(brut, idsConnus) {
     if (total > QTE_MAX) rapport.bornes++;
     vus.set(id, Math.min(QTE_MAX, total));
   }
-  return { lignes: [...vus].map(([id, qty]) => ({ id, qty })), rapport };
+  return { lignes: [...vus].map(([id, qty]) => { const lot = lots?.get(id) || 1; return { id, qty: Math.min(maxDe(lot), Math.ceil(qty / lot) * lot) }; }), rapport };
 }
 
 export function lirePanierStocke() {
