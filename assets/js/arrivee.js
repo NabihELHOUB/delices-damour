@@ -1,19 +1,19 @@
-// Arrivée (30/12/2026) : on cueille une fraise, deux mains l’ouvrent, c’est un dessert, la crème coule et découvre la page.
-// Une fois par visite, 3,3 s, bouton « Passer ». Jamais jouée si les animations sont coupées. Revoir : index.html?arrivee
-// Que des photos (assets/img/arrivee, tools/build_arrivee.py) déplacées par le temps : dessiner(t) ne dépend que de t.
+// Arrivée (01/01/2027) : deux mains cueillent une fraise, deux crocs, c’est un dessert, la crème coule et découvre la page.
+// Une fois par visite, 3,5 s, bouton « Passer ». Jamais jouée si les animations sont coupées. Revoir : index.html?arrivee
+// Que des photos (assets/img/arrivee, tools/build_arrivee.py et build_arrivee_croc.py) déplacées par le temps : dessiner(t) ne dépend que de t.
 import { croquer } from './chargement.js';
 const html = document.documentElement, scene = document.querySelector('.arrivee');
 const ranger = () => { delete html.dataset.arrivee; scene.hidden = true; scene.replaceChildren(); };
 // Rechargée juste après l’arrivée, Chrome rouvrait la page 1 200 px trop bas : position en haut tant que personne n’a défilé.
 history.scrollRestoration = 'manual'; addEventListener('scroll', () => { history.scrollRestoration = 'auto'; }, { once: true, passive: true });
-const DUREE = 3300, COUVERT = 2430; // COUVERT : la crème cache tout, la page se prépare dessous
+const CROC1 = 1200, CROC2 = 1560, DUREE = 3500, COUVERT = 2630; // COUVERT : la crème cache tout, la page se prépare dessous
 const borne = (x) => Math.max(0, Math.min(1, x)), part = (t, a, b) => borne((t - a) / (b - a));
 const sort = (x) => 1 - (1 - x) ** 3, entre = (x) => x ** 2.2, doux = (x) => (x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
 const rebond = (x) => (x >= 1 ? 1 : 1 + 2.4 * (x - 1) ** 3 + 1.4 * (x - 1) ** 2);
 
 async function jouer() {
   const $ = (n) => scene.querySelector(`[data-a="${n}"]`), tel = innerWidth < 700;
-  const couches = ['fraise', 'main-g', 'main-d', 'tenue', 'fissure', 'ouvert-g', 'ouvert-d', 'fil'], el = {};
+  const couches = ['main-g', 'main-d', 'fraise', 'mordue1', 'mordue2', 'pouce-g', 'pouce-d'], el = {};
   for (const n of [...couches, 'plateau', 'branche', 'creme', 'l1', 'l2', 'fond']) el[n] = $(n);
   const dehors = [...document.body.children].filter((x) => x !== scene && x.tagName !== 'SCRIPT'); dehors.forEach((x) => { x.inert = true; });
   let fini = false, montree = false, image = 0;
@@ -43,25 +43,23 @@ async function jouer() {
     const lache = part(t, 900, 1300);
     T(el.branche, `translate(${17.5}%, ${chute - entre(lache) * 95}%) rotate(${balance * .5 - Math.sin(lache * 9) * 9 * (1 - lache)}deg)`); voir(el.branche, lache < 1);
     // 2. deux mains la prennent et la tirent
-    const m = sort(part(t, 430, 880)); T(el['main-g'], `translateX(${(1 - m) * -48}%) rotate(${(1 - m) * -10}deg)`); T(el['main-d'], `translateX(${(1 - m) * 48}%) rotate(${(1 - m) * 10}deg)`);
-    const tenue = t >= 880, casse = t >= 1360, ouvre = t >= 1500;
-    voir(el.fraise, !tenue); voir(el['main-g'], !tenue && t > 430); voir(el['main-d'], !tenue && t > 430);
-    voir(el.tenue, tenue && !casse); voir(el.fissure, casse && !ouvre); for (const n of ['ouvert-g', 'ouvert-d', 'fil']) voir(el[n], ouvre);
-    // 3. elle craque, les moitiés s’écartent, le coulis s’étire
-    const tire = Math.sin(part(t, 880, 1130) * Math.PI) * 5, effort = part(t, 1180, 1360), tremble = effort > 0 && !casse ? Math.sin(t / 9) * .5 * effort : 0;
-    const e = sort(part(t, 1500, 2150)), dx = 3.4 - 6.4 * e; // part de la largeur : 0 = la photo telle quelle
-    T(el['ouvert-g'], `translateX(${dx}%) rotate(${-2.4 * e + .8}deg)`); T(el['ouvert-d'], `translateX(${-dx}%) rotate(${2.4 * e - .8}deg)`);
-    T(el.fil, `scale(${Math.max(.12, 1 - dx / 5.1)}, ${1 + .35 * e})`);
-    const pulse = casse ? 1 + .05 * Math.exp(-(t - 1360) / 90) : 1 - .025 * effort, zoom = 1 + entre(part(t, 1800, 2500)) * 1.9;
-    T(el.plateau, `translate(-50%, -50%) translate(${tremble}%, ${tire}%) scale(${pulse * zoom})`);
+    const m = sort(part(t, 430, 880)), ecart = 3 + (1 - m) * 48; // les pouces passent devant la fraise, les doigts derrière
+    for (const n of ['main-g', 'pouce-g']) { T(el[n], `translateX(${-ecart}%) rotate(${(1 - m) * -10}deg)`); voir(el[n], t > 430); }
+    for (const n of ['main-d', 'pouce-d']) { T(el[n], `translateX(${ecart}%) rotate(${(1 - m) * 10}deg)`); voir(el[n], t > 430); }
+    voir(el.fraise, t < CROC1); voir(el.mordue1, t >= CROC1 && t < CROC2); voir(el.mordue2, t >= CROC2);
+    // 3. deux crocs : elle s’approche de la bouche, on mord, elle repart en vibrant un peu
+    const tire = Math.sin(part(t, 880, 1130) * Math.PI) * 5;
+    const croc = (c, f) => (t < c ? f * entre(part(t, c - 150, c)) : f * Math.exp(-(t - c) / 85) * Math.cos((t - c) / 38));
+    const mord = croc(CROC1, .09) + croc(CROC2, .13), zoom = 1 + entre(part(t, 2000, 2700)) * 1.9;
+    T(el.plateau, `translate(-50%, -50%) translateY(${tire + mord * 14}%) rotate(${mord * -14}deg) scale(${(1 + mord) * zoom})`);
     // les mots, lettre par lettre, puis ils s’écartent
-    const part2 = entre(part(t, 1500, 2050));
+    const part2 = entre(part(t, 1800, 2300));
     lettres.forEach((l, k) => { const p = rebond(part(t, 60 + k * 26, 420 + k * 26)); l.style.transform = `translateY(${(1 - p) * .6 - part2 * 1.7}em) scale(${Math.max(0, p)})`; });
     lettres2.forEach((l, k) => { const p = rebond(part(t, 620 + k * 26, 960 + k * 26)); l.style.transform = `translateY(${(1 - p) * .6 + part2 * 1.9}em) scale(${Math.max(0, p)})`; });
     // 4. la crème descend, ralentit quand elle cache tout, puis quitte l’écran
-    const a = part(t, 1750, COUVERT), b = part(t, COUVERT, DUREE), milieu = (V - .72 * H - .12 * H) / 2;
+    const a = part(t, 1950, COUVERT), b = part(t, COUVERT, DUREE), milieu = (V - .72 * H - .12 * H) / 2;
     const y = t < COUVERT ? -H + (milieu + H) * (1 - (1 - a) ** 1.8) : milieu + (V * 1.02 - .08 * H - milieu) * b ** 1.9;
-    T(el.creme, `translate(-50%, ${y}px)`); voir(el.creme, t > 1750);
+    T(el.creme, `translate(-50%, ${y}px)`); voir(el.creme, t > 1950);
     if (t >= COUVERT) { montrerPage(); el.fond.style.display = 'none'; bouton.hidden = true; }
   };
   scene.dataset.etat = 'joue'; let debut = 0;

@@ -91,7 +91,7 @@ html[data-motion="on"] .btn--geant img { animation: boite 4.2s 2s ease-in-out in
 
 /* ---------- Le mur du chalet : l’ardoise des prix, puis les affiches des nouveautés ---------- */
 .mur { position: relative; z-index: 4; padding: clamp(56px, 7vw, 110px) var(--g) clamp(64px, 7vw, 110px); background: url(../img/monde/mur-d.webp) 0 0 / 100% auto no-repeat, #8DAA62 url(../img/monde/mur-d-suite.webp) 0 66.6vw / 100% auto repeat-y; }
-.ardoise { width: min(100%, 1180px); margin: 0 auto; border: clamp(16px, 2.2vw, 34px) solid #B98146; border-image: url(../img/monde/ardoise.webp) 73 fill / clamp(16px, 2.2vw, 34px) stretch; padding: clamp(20px, 2.6vw, 44px) clamp(12px, 2.6vw, 48px); color: #FFFAF0; filter: drop-shadow(0 22px 20px rgb(40 30 5 / .45)); }
+.ardoise { width: min(100%, 1180px); margin: 0 auto; border: clamp(16px, 2.2vw, 34px) solid #B98146; border-image: url(../img/monde/ardoise.webp) 73 fill / clamp(16px, 2.2vw, 34px) stretch; padding: clamp(20px, 2.6vw, 44px) clamp(12px, 2.6vw, 48px); color: #FFFAF0; box-shadow: 0 22px 34px rgb(40 30 5 / .45); /* pas de filter ici : Safari dessinait un carré noir en haut de page */ }
 .ardoise h2 { font-size: clamp(2.1rem, 4.4vw, 4.2rem); text-align: center; }
 .ardoise__rangs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 clamp(20px, 3vw, 56px); margin-top: clamp(12px, 2vw, 28px); }
 .ardoise__rangs > li { grid-column: span 3; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(8px, 1.4vw, 22px); padding: 12px 0; border-top: 2px dashed rgb(255 250 240 / .28); }

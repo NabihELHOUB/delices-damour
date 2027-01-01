@@ -3,12 +3,10 @@
 html[data-arrivee] .arrivee { display: block; position: fixed; inset: 0; z-index: 500; overflow: hidden; cursor: pointer; contain: strict; }
 html[data-arrivee], html[data-arrivee] body { overflow: hidden; }
 .arrivee__fond { position: absolute; inset: 0; background: #F0E3CE; overflow: hidden; }
-.arrivee__plateau { --l: max(110vw, 122svh); position: absolute; left: 50%; top: 52%; width: var(--l); aspect-ratio: 1.5; transform: translate(-50%, -50%); transform-origin: 52.6% 56%; will-change: transform; }
+.arrivee__plateau { --l: max(110vw, 122svh); position: absolute; left: 50%; top: 52%; width: var(--l); aspect-ratio: 1.5; transform: translate(-50%, -50%); transform-origin: 51% 50%; will-change: transform; }
 .arrivee__plateau img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; visibility: hidden; will-change: transform; }
 .arrivee__plateau [data-a="fraise"] { transform-origin: 34% 21%; }
-.arrivee__plateau [data-a="main-g"] { transform-origin: 0 80%; } .arrivee__plateau [data-a="main-d"] { transform-origin: 100% 80%; }
-.arrivee__plateau [data-a="ouvert-g"] { transform-origin: 0 60%; } .arrivee__plateau [data-a="ouvert-d"] { transform-origin: 100% 60%; }
-.arrivee__plateau [data-a="fil"] { transform-origin: 52.6% 58%; }
+.arrivee__plateau :is([data-a="main-g"], [data-a="pouce-g"]) { transform-origin: 0 80%; } .arrivee__plateau :is([data-a="main-d"], [data-a="pouce-d"]) { transform-origin: 100% 80%; }
 .arrivee__plateau .arrivee__branche { inset: auto; width: 74%; height: auto; left: 1.5%; top: -45%; transform-origin: 46% 0; }
 .arrivee__mot { position: absolute; left: 0; right: 0; text-align: center; font-size: min(9.6vw, 17svh); line-height: .92; white-space: nowrap; color: #34251F; }
 /* le contour crème se fond dans la page et détache le mot quand il passe devant la fraise */
